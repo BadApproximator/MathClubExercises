@@ -4,6 +4,7 @@ node_modules/
 # сборка
 dist/
 .astro/
+.wrangler/
 
 # окружение
 .env
