@@ -1,0 +1,13 @@
+{
+  // Имя воркера в Cloudflare
+  "name": "math-club-exercises",
+  // Дата совместимости рантайма Workers
+  "compatibility_date": "2026-11-28",
+  // Статические файлы сайта
+  "assets": {
+    // Папка с результатом npm run build
+    "directory": "./dist"
+  },
+  // Настройки превью веток (нужен для npx wrangler preview)
+  "previews": {}
+}
