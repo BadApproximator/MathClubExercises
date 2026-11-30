@@ -1,0 +1,59 @@
+---
+// Light/dark theme toggle button (JS island); stores the choice in localStorage.
+import { t, type Locale } from "@shared/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const tr = t(Astro.props.locale);
+---
+
+<!-- Hidden until the script runs: without JS the OS theme applies. -->
+<button type="button" class="theme-switch" aria-pressed="false" data-theme-switch hidden>
+  {tr("theme.switch")}
+</button>
+
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-theme-switch]");
+
+  function sync(): void {
+    const isDark = root.getAttribute("data-theme") === "dark";
+    buttons.forEach((button) => button.setAttribute("aria-pressed", String(isDark)));
+  }
+
+  buttons.forEach((button) => {
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // Storage may be blocked; the switch still works for this page view.
+      }
+      sync();
+    });
+  });
+
+  sync();
+  // The OS theme may change while no explicit choice is stored.
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+</script>
+
+<style>
+  .theme-switch {
+    font: 500 var(--text-small) var(--font-ui);
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-1) var(--space-3);
+    cursor: pointer;
+  }
+
+  .theme-switch[aria-pressed="true"] {
+    border-color: var(--color-link);
+  }
+</style>

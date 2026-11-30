@@ -1,16 +1,52 @@
 ---
+// Root <html> layout for every page: global styles, fonts, meta tags
+// and the inline script that applies the theme before first paint.
+import { Font } from "astro:assets";
+import type { Locale } from "@shared/i18n";
+import "../styles/tokens.css";
+import "../styles/themes.css";
+import "../styles/base.css";
+
 interface Props {
   title: string;
+  lang?: Locale;
+  noindex?: boolean;
 }
 
-const { title } = Astro.props;
+const { title, lang = "ru", noindex = false } = Astro.props;
 ---
 
-<html lang="ru">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      // Runs before first paint to avoid a flash of the wrong theme.
+      (function () {
+        var root = document.documentElement;
+        var media = window.matchMedia("(prefers-color-scheme: dark)");
+        var stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch (e) {}
+        function apply() {
+          var theme = stored === "light" || stored === "dark" ? stored : media.matches ? "dark" : "light";
+          root.setAttribute("data-theme", theme);
+        }
+        apply();
+        // Follow the OS while the visitor has not picked a theme explicitly.
+        media.addEventListener("change", function () {
+          try {
+            stored = localStorage.getItem("theme");
+          } catch (e) {}
+          apply();
+        });
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <Font cssVariable="--font-literata" preload={[{ weight: 400, style: "normal" }]} />
+    <Font cssVariable="--font-inter" />
     <title>{title}</title>
   </head>
   <body>

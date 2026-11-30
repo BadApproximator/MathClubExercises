@@ -1,0 +1,102 @@
+---
+// Styleguide page: color palette, topic colors, type scale and theme switch.
+import { BaseLayout } from "@app/layouts";
+import { ThemeSwitch } from "@features/theme-switch";
+import { t } from "@shared/i18n";
+
+const locale = "ru";
+const tr = t(locale);
+
+// Token names are shown as labels: this page documents the design system itself.
+const palette = ["--color-bg", "--color-surface", "--color-border", "--color-text", "--color-text-muted", "--color-link"];
+const topics = [
+  "--topic-number-theory",
+  "--topic-linear-algebra",
+  "--topic-calculus",
+  "--topic-probability",
+  "--topic-geometry",
+];
+---
+
+<BaseLayout title={tr("styleguide.title")} lang={locale} noindex>
+  <main class="page">
+    <div class="bar">
+      <h1>{tr("styleguide.title")}</h1>
+      <ThemeSwitch locale={locale} />
+    </div>
+
+    <h2>{tr("styleguide.palette")}</h2>
+    <ul class="swatches">
+      {palette.map((token) => (
+        <li>
+          <span class="swatch" style={`background: var(${token})`} />
+          <code>{token}</code>
+        </li>
+      ))}
+    </ul>
+
+    <h2>{tr("styleguide.topics")}</h2>
+    <ul class="swatches">
+      {topics.map((token) => (
+        <li>
+          <span class="swatch" style={`background: var(${token})`} />
+          <code>{token}</code>
+        </li>
+      ))}
+    </ul>
+
+    <h2>{tr("styleguide.typography")}</h2>
+    <h1>{tr("styleguide.headingSample")}</h1>
+    <h2>{tr("styleguide.headingSample")}</h2>
+    <h3>{tr("styleguide.headingSample")}</h3>
+    <h4>{tr("styleguide.headingSample")}</h4>
+    <p>{tr("styleguide.textSample")}</p>
+    <p><em>{tr("styleguide.textSample")}</em></p>
+    <p class="ui">{tr("styleguide.uiSample")}</p>
+  </main>
+</BaseLayout>
+
+<style>
+  .page {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: var(--space-4) var(--space-3) var(--space-6);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .swatches li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .swatch {
+    height: 3.5rem;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+
+  .ui {
+    font-family: var(--font-ui);
+  }
+</style>

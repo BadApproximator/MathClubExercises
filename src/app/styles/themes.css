@@ -1,0 +1,58 @@
+/* Light and dark theme colors, selected by data-theme on <html> (set in BaseLayout);
+   without JS, prefers-color-scheme applies. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #fbf8f3;
+  --color-surface: #f3eee6;
+  --color-border: #e2dbd0;
+  --color-text: #1f1d1a;
+  --color-text-muted: #6b655c;
+  --color-link: #2f5d8a;
+
+  --topic-number-theory: #b5523b;
+  --topic-linear-algebra: #2f5d8a;
+  --topic-calculus: #3c7a57;
+  --topic-probability: #6a4c93;
+  --topic-geometry: #a67c1f;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #111418;
+  --color-surface: #1a1f26;
+  --color-border: #262c35;
+  --color-text: #ece8e1;
+  --color-text-muted: #9aa3ae;
+  --color-link: #6cb4ff;
+
+  --topic-number-theory: #ff8b6b;
+  --topic-linear-algebra: #6cb4ff;
+  --topic-calculus: #7bd89a;
+  --topic-probability: #b99cff;
+  --topic-geometry: #ffcb5c;
+}
+
+/* No-JS fallback: same values as [data-theme="dark"]. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-bg: #111418;
+    --color-surface: #1a1f26;
+    --color-border: #262c35;
+    --color-text: #ece8e1;
+    --color-text-muted: #9aa3ae;
+    --color-link: #6cb4ff;
+
+    --topic-number-theory: #ff8b6b;
+    --topic-linear-algebra: #6cb4ff;
+    --topic-calculus: #7bd89a;
+    --topic-probability: #b99cff;
+    --topic-geometry: #ffcb5c;
+  }
+}
+
+/* Current topic color; the session page overrides it (step 4.1). */
+:root {
+  --topic-color: var(--color-link);
+}
