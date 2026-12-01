@@ -1,0 +1,40 @@
+{/* Math rendering samples for the styleguide: inline, display, matrices, integrals, systems, congruences. */}
+
+Строчная формула: если $\gcd(a, n) = 1$, то $a^{\varphi(n)} \equiv 1 \pmod{n}$, а сумма $\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$.
+
+Выносная формула:
+
+$$
+(p - 1)! \equiv -1 \pmod{p} \quad \text{для простого } p.
+$$
+
+Матрица и определитель:
+
+$$
+A = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{pmatrix}, \qquad
+\det A = \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc.
+$$
+
+Интеграл:
+
+$$
+\int_{-\infty}^{+\infty} e^{-x^2} \, dx = \sqrt{\pi}, \qquad
+\oint_{\gamma} \frac{dz}{z} = 2\pi i.
+$$
+
+Система через `cases`:
+
+$$
+\begin{cases}
+x \equiv 2 \pmod{3}, \\
+x \equiv 3 \pmod{5}, \\
+x \equiv 2 \pmod{7}
+\end{cases}
+\quad \Longrightarrow \quad x \equiv 23 \pmod{105}.
+$$
+
+Длинная формула (на телефоне прокручивается):
+
+$$
+\prod_{k=1}^{n} \left(1 + \frac{1}{k^2}\right) = \left(1 + \frac{1}{1^2}\right)\left(1 + \frac{1}{2^2}\right)\left(1 + \frac{1}{3^2}\right)\left(1 + \frac{1}{4^2}\right)\left(1 + \frac{1}{5^2}\right)\left(1 + \frac{1}{6^2}\right)\left(1 + \frac{1}{7^2}\right)\cdots\left(1 + \frac{1}{n^2}\right) \xrightarrow[n \to \infty]{} \frac{\sinh \pi}{\pi}
+$$

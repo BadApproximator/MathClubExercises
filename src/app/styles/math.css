@@ -1,0 +1,12 @@
+/* Global KaTeX tweaks: formulas follow the text color and long display math scrolls. */
+.katex {
+  color: inherit;
+}
+
+.katex-display {
+  /* Long formulas scroll horizontally instead of breaking the layout on phones. */
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* Room for tall glyphs (integrals, matrices) that would otherwise be clipped. */
+  padding-block: 0.25em;
+}

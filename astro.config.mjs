@@ -1,10 +1,26 @@
 // @ts-check
-// Astro configuration: static output and self-hosted fonts (Fonts API).
+// Astro configuration: static output, self-hosted fonts (Fonts API),
+// MDX and build-time math rendering with KaTeX.
+import mdx from "@astrojs/mdx";
+import { unified } from "@astrojs/markdown-remark";
 import { defineConfig, fontProviders } from "astro/config";
+import rehypeKatex from "rehype-katex";
+import remarkMath from "remark-math";
+import { rehypeKatexStrict } from "./src/shared/lib/rehype-katex-strict/index.ts";
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
   output: "static",
+  integrations: [mdx()],
+  // MDX inherits this processor. rehypeKatexStrict must run after rehypeKatex:
+  // it fails the build on any LaTeX error that rehype-katex only reported.
+  // strict: "error" also rejects non-ASCII text outside \text{...}.
+  markdown: {
+    processor: unified({
+      remarkPlugins: [remarkMath],
+      rehypePlugins: [[rehypeKatex, { strict: "error" }], rehypeKatexStrict],
+    }),
+  },
   // Fonts are downloaded at build time and served from our own domain.
   // latin-ext is needed for Serbian Latin (ć, č, đ, š, ž).
   fonts: [

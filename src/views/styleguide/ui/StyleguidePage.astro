@@ -1,8 +1,9 @@
 ---
-// Styleguide page: color palette, topic colors and type scale.
+// Styleguide page: color palette, topic colors, type scale and math samples.
 import { BaseLayout } from "@app/layouts";
 import { t } from "@shared/i18n";
 import { Container } from "@shared/ui/container";
+import MathSample from "./MathSample.mdx";
 
 const locale = "ru";
 const tr = t(locale);
@@ -50,6 +51,9 @@ const topics = [
     <p>{tr("styleguide.textSample")}</p>
     <p><em>{tr("styleguide.textSample")}</em></p>
     <p class="ui">{tr("styleguide.uiSample")}</p>
+
+    <h2>{tr("styleguide.math")}</h2>
+    <MathSample />
   </Container>
 </BaseLayout>
 

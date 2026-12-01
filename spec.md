@@ -9,7 +9,7 @@
 | Генератор | Astro 7, режим `output: "static"` | Страницы без JS по умолчанию |
 | Язык | TypeScript, `astro/tsconfigs/strict` | `typescript@^6`, не обновлять до 7, пока его не поддерживает `@astrojs/check` |
 | Контент | MDX (`@astrojs/mdx`) + коллекции контента Astro | Схема полей на Zod (`astro/zod`) |
-| Формулы | `remark-math` + `rehype-katex`, CSS `katex` | Рендер при сборке, `throwOnError: true` |
+| Формулы | `remark-math` + `rehype-katex`, CSS `katex` | Рендер при сборке через `markdown.processor: unified(...)` (`@astrojs/markdown-remark`); ошибка LaTeX ломает сборку |
 | Стили | Обычный CSS: переменные + `<style>` в компонентах Astro | Без препроцессоров, Tailwind и CSS-in-JS |
 | JS в браузере | Обычный TS в `<script>` внутри `.astro` | UI-фреймворки (React, Preact и т. п.) не подключаются без отдельного решения |
 | Шрифты | Literata, Inter, JetBrains Mono, KaTeX; раздаются со своего домена | Через `@fontsource*` или Fonts API Astro, выбирается на шаге 2.1 |
@@ -269,7 +269,10 @@ export interface Session {
 
 ## 5. Тело занятия: формулы и блоки
 
-- Формулы: `$…$` и `$$…$$`. `rehype-katex` с `throwOnError: true` и `strict: "error"`: сломанная формула останавливает сборку. Выносные формулы обёрнуты в контейнер с `overflow-x: auto`.
+- Формулы: `$…$` и `$$…$$`. В Astro 7 Markdown по умолчанию обрабатывает Sätteri, поэтому плагины подключаются через `markdown.processor: unified({ remarkPlugins, rehypePlugins })` из `@astrojs/markdown-remark`; MDX наследует этот процессор.
+- `rehype-katex` с `strict: "error"`: кириллица и другой не-LaTeX текст допустимы только внутри `\text{…}`, неизвестные команды тоже считаются ошибкой. Версия `katex` в `package.json` совпадает с той, что использует `rehype-katex` (сейчас `^0.16`), иначе CSS разойдётся с разметкой.
+- `rehype-katex` 7 на ошибке не бросает исключение, а только пишет `file.message` и рисует формулу красным. Поэтому сразу после него стоит свой плагин `shared/lib/rehype-katex-strict`: если в `file.messages` есть сообщения от `rehype-katex`, он бросает ошибку с именем файла, строкой, исходной формулой и причиной от KaTeX, и сборка останавливается.
+- CSS KaTeX (`katex/dist/katex.min.css`) и `app/styles/math.css` подключены в `BaseLayout`, шрифты KaTeX раздаются с нашего домена. Выносные формулы (`.katex-display`) прокручиваются по горизонтали (`overflow-x: auto`), цвет формул наследуется от текста.
 - MDX-блоки лежат в `entities/session/ui/blocks/` и передаются в `<Content components={sessionBlocks} />`, поэтому в `.mdx` их не нужно импортировать:
 
 | Блок | Разметка | Поведение |

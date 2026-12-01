@@ -12,6 +12,7 @@ export const ru = {
   "styleguide.palette": "Палитра",
   "styleguide.topics": "Цвета тем",
   "styleguide.typography": "Типографика",
+  "styleguide.math": "Формулы",
   "styleguide.headingSample": "Теорема Вильсона",
   "styleguide.textSample":
     "Для простого p каждый вычет 1, …, p − 1 имеет обратный, и только 1 и p − 1 обратны сами себе. Поэтому остальные сомножители разбиваются на пары.",
