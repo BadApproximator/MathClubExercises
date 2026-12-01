@@ -17,6 +17,15 @@ body {
   font-family: var(--font-text);
   font-size: var(--text-size);
   line-height: var(--text-leading);
+  /* Keeps the footer at the bottom on short pages. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1;
+  padding-bottom: var(--space-6);
 }
 
 h1,

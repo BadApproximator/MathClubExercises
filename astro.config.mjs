@@ -12,7 +12,7 @@ export default defineConfig({
       provider: fontProviders.fontsource(),
       name: "Literata",
       cssVariable: "--font-literata",
-      weights: [400, 700],
+      weights: [400, 600, 700],
       styles: ["normal", "italic"],
       subsets: ["cyrillic", "latin", "latin-ext"],
       fallbacks: ["Georgia", "serif"],

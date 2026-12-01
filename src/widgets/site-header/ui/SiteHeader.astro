@@ -1,0 +1,113 @@
+---
+// Site header: wordmark with tagline, main menu and theme switch; wraps on narrow screens without JS.
+import { ThemeSwitch } from "@features/theme-switch";
+import { t, type DictionaryKey, type Locale } from "@shared/i18n";
+import { Container } from "@shared/ui/container";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const tr = t(locale);
+
+const items: { href: string; label: DictionaryKey }[] = [
+  { href: "/sessions/", label: "nav.sessions" },
+  { href: "/topics/", label: "nav.topics" },
+  { href: "/about/", label: "nav.about" },
+];
+
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <Container class="bar">
+    <a class="brand" href="/">
+      <span class="name">{tr("site.name")}</span>
+      <span class="tagline">{tr("site.tagline")}</span>
+    </a>
+    <div class="actions">
+      <nav aria-label={tr("nav.label")}>
+        <ul>
+          {items.map((item) => (
+            <li>
+              <a href={item.href} aria-current={path.startsWith(item.href) ? "page" : undefined}>
+                {tr(item.label)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <ThemeSwitch locale={locale} />
+    </div>
+  </Container>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  .site-header :global(.bar) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--header-padding);
+  }
+
+  .brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-3);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .name {
+    font-family: var(--font-text);
+    font-size: var(--logo-size);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--logo-tracking);
+    line-height: var(--heading-leading);
+  }
+
+  .tagline {
+    font-family: var(--font-ui);
+    font-size: var(--text-xsmall);
+    color: var(--color-text-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--nav-gap);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--nav-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    display: block;
+    padding-block: var(--tap-padding);
+    font-family: var(--font-ui);
+    font-size: var(--text-ui);
+    font-weight: var(--weight-medium);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  nav a[aria-current="page"] {
+    color: var(--color-link);
+  }
+</style>

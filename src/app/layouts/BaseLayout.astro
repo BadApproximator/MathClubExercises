@@ -3,6 +3,8 @@
 // and the inline script that applies the theme before first paint.
 import { Font } from "astro:assets";
 import type { Locale } from "@shared/i18n";
+import { SiteFooter } from "@widgets/site-footer";
+import { SiteHeader } from "@widgets/site-header";
 import "../styles/tokens.css";
 import "../styles/themes.css";
 import "../styles/base.css";
@@ -46,10 +48,14 @@ const { title, lang = "ru", noindex = false } = Astro.props;
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Font cssVariable="--font-literata" preload={[{ weight: 400, style: "normal" }]} />
-    <Font cssVariable="--font-inter" />
+    <Font cssVariable="--font-inter" preload={[{ weight: 400, style: "normal" }]} />
     <title>{title}</title>
   </head>
   <body>
-    <slot />
+    <SiteHeader locale={lang} />
+    <main>
+      <slot />
+    </main>
+    <SiteFooter locale={lang} />
   </body>
 </html>

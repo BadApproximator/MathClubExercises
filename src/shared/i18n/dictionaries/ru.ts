@@ -1,5 +1,12 @@
 // Russian UI strings; the reference dictionary other locales are typed against.
 export const ru = {
+  "site.name": "Матклуб",
+  "site.tagline": "одна красивая задача в неделю",
+  "nav.label": "Основное меню",
+  "nav.sessions": "Занятия",
+  "nav.topics": "Темы",
+  "nav.about": "О клубе",
+  "home.wip": "Сайт в разработке.",
   "theme.switch": "Тёмная тема",
   "styleguide.title": "Стайлгайд",
   "styleguide.palette": "Палитра",

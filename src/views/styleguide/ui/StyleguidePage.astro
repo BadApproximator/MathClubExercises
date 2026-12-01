@@ -1,8 +1,8 @@
 ---
-// Styleguide page: color palette, topic colors, type scale and theme switch.
+// Styleguide page: color palette, topic colors and type scale.
 import { BaseLayout } from "@app/layouts";
-import { ThemeSwitch } from "@features/theme-switch";
 import { t } from "@shared/i18n";
+import { Container } from "@shared/ui/container";
 
 const locale = "ru";
 const tr = t(locale);
@@ -19,11 +19,8 @@ const topics = [
 ---
 
 <BaseLayout title={tr("styleguide.title")} lang={locale} noindex>
-  <main class="page">
-    <div class="bar">
-      <h1>{tr("styleguide.title")}</h1>
-      <ThemeSwitch locale={locale} />
-    </div>
+  <Container size="text">
+    <h1>{tr("styleguide.title")}</h1>
 
     <h2>{tr("styleguide.palette")}</h2>
     <ul class="swatches">
@@ -53,23 +50,10 @@ const topics = [
     <p>{tr("styleguide.textSample")}</p>
     <p><em>{tr("styleguide.textSample")}</em></p>
     <p class="ui">{tr("styleguide.uiSample")}</p>
-  </main>
+  </Container>
 </BaseLayout>
 
 <style>
-  .page {
-    max-width: var(--measure);
-    margin: 0 auto;
-    padding: var(--space-4) var(--space-3) var(--space-6);
-  }
-
-  .bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-  }
-
   .swatches {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));

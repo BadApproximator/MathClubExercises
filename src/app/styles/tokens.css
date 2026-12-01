@@ -30,4 +30,26 @@
   --radius: 6px;
   --border-width: 1px;
   --stripe-width: 3px;
+
+  /* UI text */
+  --text-xsmall: 0.8125rem; /* 13px */
+  --text-ui: 0.9375rem; /* 15px */
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Page frame: header, footer, containers */
+  --page-width: 70rem; /* 1120px */
+  --page-gutter: 2rem;
+  --header-padding: 1.25rem;
+  --footer-padding: 1.75rem;
+  --logo-size: 1.625rem; /* 26px */
+  --logo-tracking: -0.01em;
+  --nav-gap: 1.75rem;
+  --tap-padding: 0.625rem; /* vertical padding that makes nav links >= 44px tall */
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --page-gutter: var(--space-3);
+  }
 }

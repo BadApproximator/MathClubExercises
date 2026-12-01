@@ -1,0 +1,36 @@
+---
+// Site footer: club name and year; RSS and social links come in later steps.
+import { t, type Locale } from "@shared/i18n";
+import { Container } from "@shared/ui/container";
+
+interface Props {
+  locale: Locale;
+}
+
+const tr = t(Astro.props.locale);
+// Static build: the year is fixed at build time, which is fine with weekly deploys.
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <Container class="bar">
+    <span>{tr("site.name")}, {year}</span>
+  </Container>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: var(--border-width) solid var(--color-border);
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+
+  .site-footer :global(.bar) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--footer-padding);
+  }
+</style>
