@@ -1,0 +1,20 @@
+{
+  "skills": {
+    "code-review-skill": {
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "computedHash": "9276c2311415766f076d23d77f1d56343db83006108470e364d714dcf7ef0bef",
+      "skillName": "code-review",
+      "skillPath": "skills/engineering/code-review/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "773fb2c7bbf16781670a3520affc4abd0c6151ae",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
