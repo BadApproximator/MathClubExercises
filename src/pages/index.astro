@@ -1,6 +1,10 @@
 ---
 // Route "/": renders the home page view.
 import { HomePage } from "@views/home";
+import { getSessions } from "@entities/session";
+
+// Runs collection-wide session checks on every build until /sessions/[slug] (step 4.1) calls it; remove then.
+await getSessions("ru");
 ---
 
 <HomePage />

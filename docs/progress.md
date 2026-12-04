@@ -10,4 +10,6 @@
 - 2026-12-01 — 2.3 Формулы: MDX + remark-math + rehype-katex через `markdown.processor`, плагин `shared/lib/rehype-katex-strict` ломает сборку на ошибке LaTeX, раздел формул на `/styleguide` (`d404311`).
 - 2026-12-04 — 2.4 Блоки занятия: `entities/session` с `sessionBlocks` (Problem, Hint, Solution, Remark, Theorem, Figure) по макету, номера рисунков при сборке (`shared/lib/remark-figure-numbers`), мини-занятие на `/styleguide` (коммит — у владельца).
 
-Следующий шаг: 3.1 Схема занятия и справочник тем.
+- 2026-12-05 — 3.1 Схема занятия и справочник тем: `topics.yaml` (5 тем), `content.config.ts` (topics, sessions, русские сообщения Zod), `entities/topic`, `entities/session` api/model с проверками по коллекции; вызов `getSessions` на главной (коммит — у владельца).
+
+Следующий шаг: 3.2 Шаблон занятия, `npm run new` и два настоящих занятия.

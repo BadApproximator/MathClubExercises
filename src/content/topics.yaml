@@ -1,0 +1,29 @@
+number-theory:
+  order: 1
+  title: { ru: "Теория чисел" }
+  description: { ru: "Делимость, простые числа, сравнения по модулю и диофантовы уравнения." }
+  color: { light: "#B5523B", dark: "#FF8B6B" }
+
+linear-algebra:
+  order: 2
+  title: { ru: "Линейная алгебра" }
+  description: { ru: "Векторы, матрицы, определители и линейные отображения." }
+  color: { light: "#2F5D8A", dark: "#6CB4FF" }
+
+calculus:
+  order: 3
+  title: { ru: "Матанализ" }
+  description: { ru: "Пределы, производные, интегралы и ряды." }
+  color: { light: "#3C7A57", dark: "#7BD89A" }
+
+probability:
+  order: 4
+  title: { ru: "Теория вероятностей" }
+  description: { ru: "Случайные события, комбинаторика, математическое ожидание и распределения." }
+  color: { light: "#6A4C93", dark: "#B99CFF" }
+
+geometry:
+  order: 5
+  title: { ru: "Геометрия" }
+  description: { ru: "Планиметрия, стереометрия, построения и геометрические преобразования." }
+  color: { light: "#A67C1F", dark: "#FFCB5C" }

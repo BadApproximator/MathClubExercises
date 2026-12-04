@@ -1,0 +1,112 @@
+// Data access for sessions: validates the whole collection and turns entries into Session models.
+// Cross-entry checks live here because Zod validates one entry at a time.
+import { getCollection, type CollectionEntry } from "astro:content";
+import { getTopics } from "@entities/topic/@x/session";
+import type { Locale } from "@shared/i18n";
+import type { LiteratureItem, Session } from "../model/types";
+
+type SessionEntry = CollectionEntry<"sessions">;
+
+// Entry id is "<lang>/<folder>", see generateSessionId in content.config.ts.
+function splitId(id: string): { lang: string; folder: string } {
+  const slash = id.indexOf("/");
+  return { lang: id.slice(0, slash), folder: id.slice(slash + 1) };
+}
+
+function describe(entry: SessionEntry): string {
+  const { folder } = splitId(entry.id);
+  const path = entry.filePath ?? `src/content/sessions/${folder}`;
+  return `Занятие ${folder} (${path})`;
+}
+
+const FOLDER_NUMBER = /^(\d+)-/;
+
+// reference("topics") only logs a missing topic, so these checks are what stops the build.
+async function validateSessions(entries: SessionEntry[]): Promise<void> {
+  const topicIds = (await getTopics()).map((topic) => topic.id);
+  const issues: string[] = [];
+  const byLangAndNumber = new Map<string, SessionEntry>();
+
+  for (const entry of entries) {
+    const { lang, folder } = splitId(entry.id);
+    const { number, topic } = entry.data;
+
+    if (!topicIds.includes(topic.id)) {
+      issues.push(
+        `${describe(entry)}, поле topic: темы "${topic.id}" нет в topics.yaml. Допустимо: ${topicIds.join(", ")}.`,
+      );
+    }
+
+    const folderMatch = FOLDER_NUMBER.exec(folder);
+    if (!folderMatch) {
+      issues.push(
+        `${describe(entry)}: имя папки должно начинаться с номера занятия, например 012-wilson.`,
+      );
+    } else {
+      const folderNumber = Number(folderMatch[1]);
+      if (number !== folderNumber) {
+        issues.push(
+          `${describe(entry)}, поле number: ${number} не совпадает с номером в имени папки. Допустимо: ${folderNumber}.`,
+        );
+      }
+    }
+
+    const key = `${lang}/${number}`;
+    const previous = byLangAndNumber.get(key);
+    if (previous) {
+      issues.push(
+        `${describe(entry)}, поле number: номер ${number} уже занят: ${describe(previous)}. Номер должен быть уникальным.`,
+      );
+    } else {
+      byLangAndNumber.set(key, entry);
+    }
+  }
+
+  if (issues.length > 0) {
+    throw new Error(`Ошибки в занятиях:\n${issues.join("\n")}`);
+  }
+}
+
+function toSession(entry: SessionEntry, lang: Locale): Session {
+  const { folder } = splitId(entry.id);
+  const { number, title, date, topic, difficulty, links, literature = [] } = entry.data;
+  return {
+    id: entry.id,
+    slug: folder,
+    lang,
+    number,
+    title,
+    date,
+    topicId: topic.id,
+    difficulty,
+    links: {
+      ...(links?.video ? { video: new URL(links.video) } : {}),
+      ...(links?.post ? { post: new URL(links.post) } : {}),
+    },
+    literature: literature.map(
+      ({ author, title: bookTitle, note }): LiteratureItem =>
+        note === undefined ? { author, title: bookTitle } : { author, title: bookTitle, note },
+    ),
+  };
+}
+
+// Sessions of one language, sorted by number (oldest first).
+export async function getSessions(lang: Locale): Promise<Session[]> {
+  const entries = await getCollection("sessions");
+  await validateSessions(entries);
+  return entries
+    .filter((entry) => splitId(entry.id).lang === lang)
+    .map((entry) => toSession(entry, lang))
+    .sort((a, b) => a.number - b.number);
+}
+
+export async function getSession(lang: Locale, slug: string): Promise<Session | undefined> {
+  const sessions = await getSessions(lang);
+  return sessions.find((session) => session.slug === slug);
+}
+
+// The session with the highest number.
+export async function getLatestSession(lang: Locale): Promise<Session | undefined> {
+  const sessions = await getSessions(lang);
+  return sessions.at(-1);
+}
