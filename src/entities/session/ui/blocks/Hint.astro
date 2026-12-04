@@ -1,0 +1,14 @@
+---
+// MDX block for a hint: collapsed <details>, opens without JS and from the keyboard.
+import { t, type Locale } from "@shared/i18n";
+import Disclosure from "./Disclosure.astro";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "ru" } = Astro.props;
+const tr = t(locale);
+---
+
+<Disclosure label={tr("block.hint")}><slot /></Disclosure>

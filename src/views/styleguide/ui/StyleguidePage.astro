@@ -1,8 +1,10 @@
 ---
-// Styleguide page: color palette, topic colors, type scale and math samples.
+// Styleguide page: color palette, topic colors, type scale, math samples and session blocks.
 import { BaseLayout } from "@app/layouts";
+import { sessionBlocks } from "@entities/session";
 import { t } from "@shared/i18n";
 import { Container } from "@shared/ui/container";
+import BlocksSample from "./BlocksSample.mdx";
 import MathSample from "./MathSample.mdx";
 
 const locale = "ru";
@@ -54,6 +56,11 @@ const topics = [
 
     <h2>{tr("styleguide.math")}</h2>
     <MathSample />
+
+    <h2>{tr("styleguide.blocks")}</h2>
+    <article style="--topic-color: var(--topic-number-theory)">
+      <BlocksSample components={sessionBlocks} />
+    </article>
   </Container>
 </BaseLayout>
 

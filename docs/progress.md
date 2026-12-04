@@ -8,5 +8,6 @@
 - 2026-11-30 — 2.1 Токены, светлая и тёмная темы без мигания, переключатель (пока на `/styleguide`), шрифты через Fonts API, словарь `shared/i18n`, страница `/styleguide` (`71d25ef`).
 - 2026-12-01 — 2.2 Шапка (название, подзаголовок, меню, переключатель темы), подвал, `shared/ui/container`, preload Inter; меню «Темы» ведёт на `/topics/` (`77e7f37`).
 - 2026-12-01 — 2.3 Формулы: MDX + remark-math + rehype-katex через `markdown.processor`, плагин `shared/lib/rehype-katex-strict` ломает сборку на ошибке LaTeX, раздел формул на `/styleguide` (`d404311`).
+- 2026-12-04 — 2.4 Блоки занятия: `entities/session` с `sessionBlocks` (Problem, Hint, Solution, Remark, Theorem, Figure) по макету, номера рисунков при сборке (`shared/lib/remark-figure-numbers`), мини-занятие на `/styleguide` (коммит — у владельца).
 
-Следующий шаг: 2.4 Блоки занятия.
+Следующий шаг: 3.1 Схема занятия и справочник тем.

@@ -7,6 +7,7 @@ import { defineConfig, fontProviders } from "astro/config";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
 import { rehypeKatexStrict } from "./src/shared/lib/rehype-katex-strict/index.ts";
+import { remarkFigureNumbers } from "./src/shared/lib/remark-figure-numbers/index.ts";
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
@@ -15,9 +16,11 @@ export default defineConfig({
   // MDX inherits this processor. rehypeKatexStrict must run after rehypeKatex:
   // it fails the build on any LaTeX error that rehype-katex only reported.
   // strict: "error" also rejects non-ASCII text outside \text{...}.
+  // remarkFigureNumbers passes "Fig. N" to every <Figure> as prop n (counted per file),
+  // so numbering does not depend on collapsed <details>.
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkMath],
+      remarkPlugins: [remarkMath, remarkFigureNumbers],
       rehypePlugins: [[rehypeKatex, { strict: "error" }], rehypeKatexStrict],
     }),
   },

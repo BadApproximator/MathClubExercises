@@ -1,0 +1,15 @@
+---
+// MDX block for a solution: <details> collapsed by default (open prop expands it), works without JS.
+import { t, type Locale } from "@shared/i18n";
+import Disclosure from "./Disclosure.astro";
+
+interface Props {
+  open?: boolean;
+  locale?: Locale;
+}
+
+const { open = false, locale = "ru" } = Astro.props;
+const tr = t(locale);
+---
+
+<Disclosure label={tr("block.solution")} open={open}><slot /></Disclosure>

@@ -36,6 +36,9 @@
   --text-ui: 0.9375rem; /* 15px */
   --weight-medium: 500;
   --weight-semibold: 600;
+  --weight-bold: 700;
+  --label-tracking: 0.06em; /* uppercase block labels */
+  --tap-min: 44px; /* minimum height of a tap target */
 
   /* Page frame: header, footer, containers */
   --page-width: 70rem; /* 1120px */
@@ -46,6 +49,17 @@
   --logo-tracking: -0.01em;
   --nav-gap: 1.75rem;
   --tap-padding: 0.625rem; /* vertical padding that makes nav links >= 44px tall */
+
+  /* Session blocks: Problem, Hint/Solution summary, Remark, Theorem, Figure */
+  --radius-block: 10px;
+  --block-padding-problem: 1.5rem 1.75rem; /* 24px 28px */
+  --block-padding-summary: 0.875rem 1.375rem; /* 14px 22px */
+  --block-padding-disclosure-content: 0 1.375rem 1.375rem; /* sides match the summary padding */
+  --block-padding-remark: 1.125rem 1.5rem; /* 18px 24px */
+  --block-padding-theorem: 1.25rem 1.5rem; /* 20px 24px */
+  --block-padding-figure: 1.25rem; /* 20px */
+  --remark-text-size: 1.125rem; /* 18px */
+  --caption-size: 0.875rem; /* 14px */
 }
 
 @media (max-width: 40rem) {

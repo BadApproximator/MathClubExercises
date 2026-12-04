@@ -277,12 +277,12 @@ export interface Session {
 
 | Блок | Разметка | Поведение |
 | --- | --- | --- |
-| `<Problem kind="main \| homework">` | `<section>` с полосой цвета темы | |
+| `<Problem kind="main \| homework">` | `<section>` с меткой «Условие» | `main` — заливка оттенком цвета темы, `homework` — карточка с рамкой |
 | `<Hint>` | `<details><summary>` | Свёрнут, раскрывается без JS и с клавиатуры |
 | `<Solution>` | `<details><summary>` | То же; у домашней задачи добавляется через неделю |
 | `<Remark>` | `<aside>` | Серый фон |
-| `<Theorem kind="theorem \| definition \| lemma">` | `<div>` с курсивом | |
-| `<Figure src caption>` | `<figure><figcaption>` | Номер «Рис. N» — CSS-счётчик в пределах статьи |
+| `<Theorem kind="theorem \| definition \| lemma">` | `<div>` | Теорема и лемма курсивом, определение прямым |
+| `<Figure caption>` + слот (img или svg) | `<figure><figcaption>` | Номер «Рис. N» ставит при сборке remark-плагин `shared/lib/remark-figure-numbers` (проп `n`, счёт в пределах файла) |
 
 - Цвет темы попадает в блоки через CSS-переменную `--topic-color`, которую выставляет страница занятия. Сами блоки о темах ничего не знают.
 

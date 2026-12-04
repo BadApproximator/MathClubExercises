@@ -9,6 +9,8 @@
   --color-text: #1f1d1a;
   --color-text-muted: #6b655c;
   --color-link: #2f5d8a;
+  --color-card: #ffffff;
+  --topic-label-strength: 75%; /* share of topic color in labels, rest is black */
 
   --topic-number-theory: #b5523b;
   --topic-linear-algebra: #2f5d8a;
@@ -25,6 +27,8 @@
   --color-text: #ece8e1;
   --color-text-muted: #9aa3ae;
   --color-link: #6cb4ff;
+  --color-card: var(--color-surface);
+  --topic-label-strength: 100%;
 
   --topic-number-theory: #ff8b6b;
   --topic-linear-algebra: #6cb4ff;
@@ -43,6 +47,8 @@
     --color-text: #ece8e1;
     --color-text-muted: #9aa3ae;
     --color-link: #6cb4ff;
+    --color-card: var(--color-surface);
+    --topic-label-strength: 100%;
 
     --topic-number-theory: #ff8b6b;
     --topic-linear-algebra: #6cb4ff;
@@ -55,4 +61,14 @@
 /* Current topic color; the session page overrides it (step 4.1). */
 :root {
   --topic-color: var(--color-link);
+}
+
+/* Topic-derived colors. A var() in a custom property is resolved where it is declared,
+   so declaring these only on :root would freeze them to the root --topic-color.
+   Declaring them on every element makes them follow any wrapper that overrides --topic-color.
+   So --topic-tint and --topic-color-label cannot be overridden on a wrapper: every element
+   recomputes them; override only --topic-color. */
+* {
+  --topic-tint: color-mix(in srgb, var(--topic-color) 12%, var(--color-bg));
+  --topic-color-label: color-mix(in srgb, var(--topic-color) var(--topic-label-strength), black);
 }

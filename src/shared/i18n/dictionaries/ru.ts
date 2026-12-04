@@ -13,10 +13,19 @@ export const ru = {
   "styleguide.topics": "Цвета тем",
   "styleguide.typography": "Типографика",
   "styleguide.math": "Формулы",
+  "styleguide.blocks": "Блоки занятия",
   "styleguide.headingSample": "Теорема Вильсона",
   "styleguide.textSample":
     "Для простого p каждый вычет 1, …, p − 1 имеет обратный, и только 1 и p − 1 обратны сами себе. Поэтому остальные сомножители разбиваются на пары.",
   "styleguide.uiSample": "Inter — интерфейс, метки и меню",
+  "block.problem": "Условие",
+  "block.hint": "Подсказка",
+  "block.solution": "Решение",
+  "block.remark": "Замечание",
+  "block.theorem": "Теорема",
+  "block.definition": "Определение",
+  "block.lemma": "Лемма",
+  "block.figure": "Рис.",
 } as const;
 
 export type Dictionary = Record<keyof typeof ru, string>;

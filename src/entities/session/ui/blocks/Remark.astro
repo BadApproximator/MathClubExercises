@@ -1,0 +1,46 @@
+---
+// MDX block for a side remark: muted label on a gray surface, slightly smaller text.
+import { t, type Locale } from "@shared/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "ru" } = Astro.props;
+const tr = t(locale);
+---
+
+<aside class="remark">
+  <p class="label">{tr("block.remark")}</p>
+  <div class="content">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .remark {
+    margin-block: var(--space-4);
+    padding: var(--block-padding-remark);
+    border-radius: var(--radius-block);
+    background: var(--color-surface);
+    font-size: var(--remark-text-size);
+  }
+
+  .label {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-ui);
+    font-size: var(--text-xsmall);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .content > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .content > :global(:last-child) {
+    margin-bottom: 0;
+  }
+</style>

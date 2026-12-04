@@ -1,0 +1,82 @@
+---
+// Internal collapsible block shared by Hint and Solution: <details> that works without JS.
+interface Props {
+  label: string;
+  open?: boolean;
+}
+
+const { label, open = false } = Astro.props;
+---
+
+<details class="disclosure" open={open}>
+  <summary>{label}</summary>
+  <div class="content">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .disclosure {
+    margin-block: var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-block);
+    background: var(--color-card);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-min);
+    padding: var(--block-padding-summary);
+    border-radius: var(--radius-block);
+    font-family: var(--font-ui);
+    font-size: var(--text-ui);
+    font-weight: var(--weight-semibold);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Chevron drawn with borders: points right when closed, down when open. */
+  summary::before {
+    content: "";
+    flex: none;
+    width: 0.45em;
+    height: 0.45em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+  }
+
+  .disclosure[open] > summary::before {
+    transform: rotate(45deg);
+  }
+
+  summary:focus-visible {
+    outline: 2px solid var(--topic-color);
+    outline-offset: 2px;
+  }
+
+  .content {
+    padding: var(--block-padding-disclosure-content);
+  }
+
+  .content > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .content > :global(:last-child) {
+    margin-bottom: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    summary::before {
+      transition: none;
+    }
+  }
+</style>

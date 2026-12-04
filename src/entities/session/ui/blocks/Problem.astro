@@ -1,0 +1,54 @@
+---
+// MDX block for a problem statement: "main" is tinted with the topic color, "homework" is a bordered card.
+import { t, type Locale } from "@shared/i18n";
+
+interface Props {
+  kind: "main" | "homework";
+  locale?: Locale;
+}
+
+const { kind, locale = "ru" } = Astro.props;
+const tr = t(locale);
+---
+
+<section class:list={["problem", kind]}>
+  <p class="label">{tr("block.problem")}</p>
+  <div class="content">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .problem {
+    margin-block: var(--space-4);
+    padding: var(--block-padding-problem);
+    border-radius: var(--radius-block);
+  }
+
+  .main {
+    background: var(--topic-tint);
+  }
+
+  .homework {
+    background: var(--color-card);
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  .label {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-ui);
+    font-size: var(--text-xsmall);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--topic-color-label);
+  }
+
+  .content > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .content > :global(:last-child) {
+    margin-bottom: 0;
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+// MDX block for a figure (img or svg in the slot) with a caption "Fig. N".
+// n is set at build time by shared/lib/remark-figure-numbers, not by the author.
+import { t, type Locale } from "@shared/i18n";
+
+interface Props {
+  caption: string;
+  n: number;
+  locale?: Locale;
+}
+
+const { caption, n, locale = "ru" } = Astro.props;
+const tr = t(locale);
+---
+
+<figure class="figure">
+  <slot />
+  <figcaption><span class="figure__label">{tr("block.figure")} {n}.</span> {caption}</figcaption>
+</figure>
+
+<style>
+  .figure {
+    margin: var(--space-4) 0;
+    padding: var(--block-padding-figure);
+    border-radius: var(--radius-block);
+    background: var(--color-bg);
+  }
+
+  .figure > :global(img),
+  .figure > :global(svg) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    margin-top: var(--space-3);
+    font-family: var(--font-ui);
+    font-size: var(--caption-size);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-muted);
+  }
+</style>

@@ -1,0 +1,57 @@
+{/* Session blocks sample for the styleguide: blocks come from the `components` prop, not from imports. */}
+
+<Problem kind="main">
+  Докажите, что для любого натурального $n$ число $n^3 - n$ делится на $6$.
+</Problem>
+
+<Hint>
+  Разложите выражение на множители: $n^3 - n = (n - 1)\,n\,(n + 1)$.
+</Hint>
+
+<Solution>
+  Среди трёх последовательных чисел $n - 1$, $n$, $n + 1$ одно делится на $3$ и хотя бы одно — на $2$. Значит, произведение делится на $\operatorname{lcm}(2, 3) = 6$.
+
+  <Figure caption="Три последовательных числа на числовой прямой">
+    <svg viewBox="0 0 240 60" width="240" height="60" role="img" aria-label="Числа n − 1, n, n + 1 на прямой">
+      <line x1="10" y1="30" x2="230" y2="30" stroke="currentColor" stroke-width="2" />
+      <circle cx="60" cy="30" r="5" fill="currentColor" />
+      <circle cx="120" cy="30" r="5" fill="var(--topic-color)" />
+      <circle cx="180" cy="30" r="5" fill="currentColor" />
+    </svg>
+  </Figure>
+</Solution>
+
+<Remark>
+  Аналогично $n^5 - n$ делится на $30$: это следует из малой теоремы Ферма для $p = 2, 3, 5$.
+</Remark>
+
+<Theorem kind="definition">
+  Числа $a$ и $b$ сравнимы по модулю $m$, если $m \mid a - b$. Пишут $a \equiv b \pmod{m}$.
+</Theorem>
+
+<Theorem kind="lemma">
+  Если $p$ простое и $p \mid ab$, то $p \mid a$ или $p \mid b$.
+</Theorem>
+
+<Problem kind="homework">
+  Найдите остаток от деления $2^{100}$ на $7$.
+</Problem>
+
+<Solution open>
+  Так как $2^3 = 8 \equiv 1 \pmod{7}$, получаем
+
+  $$
+  2^{100} = \left(2^3\right)^{33} \cdot 2 \equiv 2 \pmod{7}.
+  $$
+
+  <Figure caption="Остатки степеней двойки по модулю 7 повторяются с периодом 3">
+    <svg viewBox="0 0 240 60" width="240" height="60" role="img" aria-label="Цикл остатков 2, 4, 1">
+      <circle cx="40" cy="30" r="18" fill="none" stroke="currentColor" stroke-width="2" />
+      <circle cx="120" cy="30" r="18" fill="none" stroke="currentColor" stroke-width="2" />
+      <circle cx="200" cy="30" r="18" fill="none" stroke="var(--topic-color)" stroke-width="2" />
+      <text x="40" y="36" text-anchor="middle" fill="currentColor">2</text>
+      <text x="120" y="36" text-anchor="middle" fill="currentColor">4</text>
+      <text x="200" y="36" text-anchor="middle" fill="currentColor">1</text>
+    </svg>
+  </Figure>
+</Solution>

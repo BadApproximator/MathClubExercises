@@ -1,0 +1,58 @@
+---
+// MDX block for a theorem, definition or lemma: card with a bold run-in label.
+import { t, type DictionaryKey, type Locale } from "@shared/i18n";
+
+type TheoremKind = "theorem" | "definition" | "lemma";
+
+interface Props {
+  kind: TheoremKind;
+  locale?: Locale;
+}
+
+const labelKeys: Record<TheoremKind, DictionaryKey> = {
+  theorem: "block.theorem",
+  definition: "block.definition",
+  lemma: "block.lemma",
+};
+
+const { kind, locale = "ru" } = Astro.props;
+const tr = t(locale);
+---
+
+<div class:list={["theorem", { upright: kind === "definition" }]}>
+  <span class="label">{tr(labelKeys[kind])}.</span>
+  <slot />
+</div>
+
+<style>
+  .theorem {
+    /* Contains the floated label. */
+    display: flow-root;
+    margin-block: var(--space-4);
+    padding: var(--block-padding-theorem);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-block);
+    background: var(--color-card);
+    font-style: italic;
+  }
+
+  .upright {
+    font-style: normal;
+  }
+
+  /* Floating keeps the label on the first line even when the slot starts with a <p>. */
+  .label {
+    float: inline-start;
+    margin-inline-end: 0.3em;
+    font-style: normal;
+    font-weight: var(--weight-bold);
+  }
+
+  .theorem > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .theorem > :global(:last-child) {
+    margin-bottom: 0;
+  }
+</style>
