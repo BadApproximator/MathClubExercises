@@ -1,0 +1,178 @@
+---
+// Session page: hero, article body with MDX blocks, "on this page" sidebar, literature, pager and related sessions.
+import { BaseLayout } from "@app/layouts";
+import {
+  getNeighbors,
+  getRelated,
+  getSessions,
+  LiteratureList,
+  renderSession,
+  sessionBlocks,
+  type Session,
+} from "@entities/session";
+import { getTopic } from "@entities/topic";
+import { t } from "@shared/i18n";
+import { Container } from "@shared/ui/container";
+import { RelatedSessions } from "@widgets/related-sessions";
+import { SessionHero } from "@widgets/session-hero";
+import { SessionPager } from "@widgets/session-pager";
+
+interface Props {
+  session: Session;
+}
+
+const { session } = Astro.props;
+const locale = session.lang;
+const tr = t(locale);
+
+const topic = await getTopic(session.topicId);
+if (!topic) {
+  throw new Error(`Занятие ${session.id}: темы "${session.topicId}" нет в topics.yaml.`);
+}
+
+const sessions = await getSessions(locale);
+const { prev, next } = getNeighbors(sessions, session);
+const related = getRelated(sessions, session);
+
+const { Content, headings } = await renderSession(session);
+const hasLiterature = session.literature.length > 0;
+// "On this page": h2 headings of the body, plus the literature section rendered after it.
+const tocItems = [
+  ...headings.filter((heading) => heading.depth === 2).map(({ slug, text }) => ({ slug, text })),
+  ...(hasLiterature ? [{ slug: "literature", text: tr("session.literature") }] : []),
+];
+const topicColors = `--topic-light: ${topic.color.light}; --topic-dark: ${topic.color.dark}`;
+---
+
+<BaseLayout title={`${session.title} — ${tr("site.name")}`} lang={locale}>
+  <Container>
+    <div class="page" data-topic-colors style={topicColors}>
+      <SessionHero session={session} topic={topic} locale={locale} />
+      <hr class="rule" />
+
+      <div class="layout">
+        <article class="article">
+          <Content components={sessionBlocks} />
+
+          {
+            hasLiterature && (
+              <section class="literature" aria-labelledby="literature">
+                <h2 id="literature">{tr("session.literature")}</h2>
+                <LiteratureList items={session.literature} />
+              </section>
+            )
+          }
+        </article>
+
+        {
+          tocItems.length > 0 && (
+            <nav class="toc" aria-labelledby="toc-title">
+              <p class="toc-title" id="toc-title">
+                {tr("session.toc")}
+              </p>
+              <ul>
+                {tocItems.map((heading) => (
+                  <li>
+                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )
+        }
+      </div>
+
+      <div class="after">
+        <SessionPager prev={prev} next={next} locale={locale} />
+        <RelatedSessions topic={topic} sessions={related} locale={locale} />
+      </div>
+    </div>
+  </Container>
+</BaseLayout>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-block: var(--space-5) var(--space-6);
+  }
+
+  .rule {
+    margin: 0;
+    border: 0;
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure));
+    gap: var(--space-6);
+  }
+
+  .article {
+    min-inline-size: 0;
+  }
+
+  /* The gap after the rule already separates it from the body; drop the first heading's own top margin. */
+  .article > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .literature {
+    margin-top: var(--space-5);
+  }
+
+  .toc {
+    display: none;
+  }
+
+  .after {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-inline-size: var(--measure);
+  }
+
+  /* The sidebar only fits next to the reading column on wide screens. */
+  @media (min-width: 64rem) {
+    .layout {
+      grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+    }
+
+    .toc {
+      display: block;
+      position: sticky;
+      top: var(--space-4);
+      align-self: start;
+      font-family: var(--font-ui);
+      font-size: var(--text-small);
+    }
+  }
+
+  .toc-title {
+    margin: 0 0 var(--space-2);
+    font-weight: var(--weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: var(--label-tracking);
+    color: var(--color-text-muted);
+  }
+
+  .toc ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toc a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--color-link);
+  }
+</style>

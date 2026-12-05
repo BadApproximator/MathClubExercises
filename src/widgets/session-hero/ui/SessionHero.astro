@@ -1,0 +1,152 @@
+---
+// Session hero: breadcrumbs, topic badge, date and difficulty, title and optional video/post links.
+import { DifficultyStars, type Session } from "@entities/session";
+import { TopicBadge, type Topic } from "@entities/topic";
+import { t, type Locale } from "@shared/i18n";
+import { formatDate, toIsoDate } from "@shared/lib/format-date";
+
+interface Props {
+  session: Session;
+  topic: Topic;
+  locale: Locale;
+}
+
+const { session, topic, locale } = Astro.props;
+const tr = t(locale);
+const { video, post } = session.links;
+---
+
+<header class="hero">
+  <nav class="crumbs" aria-label={tr("session.breadcrumbsLabel")}>
+    <a href="/sessions/">{tr("session.breadcrumbSessions")}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{tr("session.numberMark")}{session.number}</span>
+  </nav>
+
+  <div class="meta">
+    <TopicBadge topic={topic} locale={locale} />
+    <span class="sep" aria-hidden="true">·</span>
+    <time datetime={toIsoDate(session.date)}>{formatDate(session.date, locale)}</time>
+    <span class="sep" aria-hidden="true">·</span>
+    <span class="difficulty">
+      <span aria-hidden="true">{tr("session.difficultyLabel")}</span>
+      <DifficultyStars difficulty={session.difficulty} locale={locale} />
+    </span>
+  </div>
+
+  <h1>{session.title}</h1>
+
+  {
+    (video || post) && (
+      <div class="links">
+        {video && (
+          <a class="link" href={video.href}>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14l11-7z" fill="currentColor" />
+            </svg>
+            {tr("session.video")}
+          </a>
+        )}
+        {post && (
+          <a class="link" href={post.href}>
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z" />
+              <path d="M14 3v5h5M9 13h6M9 17h6" />
+            </svg>
+            {tr("session.post")}
+          </a>
+        )}
+      </div>
+    )
+  }
+</header>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+
+  .crumbs a {
+    color: inherit;
+  }
+
+  .crumbs a:hover {
+    color: var(--color-link);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+
+  .difficulty {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--hero-title-size);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--hero-title-tracking);
+    line-height: var(--heading-leading);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: var(--tap-min);
+    padding-inline: var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius);
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .link:hover {
+    border-color: var(--color-link);
+    color: var(--color-link);
+  }
+
+  .icon {
+    inline-size: 1.15em;
+    block-size: 1.15em;
+    flex-shrink: 0;
+  }
+</style>

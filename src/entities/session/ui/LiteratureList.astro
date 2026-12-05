@@ -1,0 +1,43 @@
+---
+// Numbered list of session literature ("author — title", optional note); the heading is up to the caller.
+import type { LiteratureItem } from "../model/types";
+
+interface Props {
+  items: LiteratureItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="literature">
+  {
+    items.map((item) => (
+      <li>
+        {item.author} — <cite>{item.title}</cite>
+        {item.note && <p class="note">{item.note}</p>}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .literature {
+    margin-block: var(--space-3);
+    padding-inline-start: var(--space-4);
+  }
+
+  li + li {
+    margin-top: var(--space-2);
+  }
+
+  cite {
+    font-style: italic;
+  }
+
+  .note {
+    margin: var(--space-1) 0 0;
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+</style>

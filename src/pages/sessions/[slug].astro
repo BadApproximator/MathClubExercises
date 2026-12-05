@@ -1,0 +1,14 @@
+---
+// Route "/sessions/<slug>": one static page per Russian session, rendered by the session view.
+import { getSessions } from "@entities/session";
+import { SessionPage } from "@views/session";
+
+export async function getStaticPaths() {
+  const sessions = await getSessions("ru");
+  return sessions.map((session) => ({ params: { slug: session.slug }, props: { session } }));
+}
+
+const { session } = Astro.props;
+---
+
+<SessionPage session={session} />

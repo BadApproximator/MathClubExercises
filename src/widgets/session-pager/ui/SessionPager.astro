@@ -1,0 +1,78 @@
+---
+// Session pager: cards linking to the previous and next sessions; a missing neighbor renders no card.
+import type { Session } from "@entities/session";
+import { t, type Locale } from "@shared/i18n";
+
+interface Props {
+  prev?: Session;
+  next?: Session;
+  locale: Locale;
+}
+
+const { prev, next, locale } = Astro.props;
+const tr = t(locale);
+---
+
+{
+  (prev || next) && (
+    <nav class="pager" aria-label={tr("session.pagerLabel")}>
+      {prev && (
+        <a class="card prev" href={`/sessions/${prev.slug}/`} rel="prev">
+          <span class="label">
+            <span aria-hidden="true">←</span> {tr("session.prev")} · {`${tr("session.numberMark")}${prev.number}`}
+          </span>
+          <span class="title">{prev.title}</span>
+        </a>
+      )}
+      {next && (
+        <a class="card next" href={`/sessions/${next.slug}/`} rel="next">
+          <span class="label">
+            {tr("session.next")} · {`${tr("session.numberMark")}${next.number}`} <span aria-hidden="true">→</span>
+          </span>
+          <span class="title">{next.title}</span>
+        </a>
+      )}
+    </nav>
+  )
+}
+
+<style>
+  .pager {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-3);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-block);
+    background: var(--color-card);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .card:hover {
+    border-color: var(--color-link);
+  }
+
+  .next {
+    grid-column: -2;
+    text-align: end;
+  }
+
+  .label {
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+
+  .title {
+    font-family: var(--font-text);
+    font-weight: var(--weight-semibold);
+    line-height: var(--heading-leading);
+  }
+</style>

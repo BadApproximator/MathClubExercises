@@ -2,6 +2,7 @@
 // Styleguide page: color palette, topic colors, type scale, math samples and session blocks.
 import { BaseLayout } from "@app/layouts";
 import { sessionBlocks } from "@entities/session";
+import { getTopics, type Topic } from "@entities/topic";
 import { t } from "@shared/i18n";
 import { Container } from "@shared/ui/container";
 import BlocksSample from "./BlocksSample.mdx";
@@ -12,13 +13,14 @@ const tr = t(locale);
 
 // Token names are shown as labels: this page documents the design system itself.
 const palette = ["--color-bg", "--color-surface", "--color-border", "--color-text", "--color-text-muted", "--color-link"];
-const topics = [
-  "--topic-number-theory",
-  "--topic-linear-algebra",
-  "--topic-calculus",
-  "--topic-probability",
-  "--topic-geometry",
-];
+const topics = await getTopics();
+const sampleTopic = topics[0];
+if (!sampleTopic) {
+  throw new Error("Стайлгайд: в topics.yaml нет ни одной темы.");
+}
+
+// Same wrapper contract as the session page: both color pairs inline, themes.css picks one.
+const topicColors = (topic: Topic) => `--topic-light: ${topic.color.light}; --topic-dark: ${topic.color.dark}`;
 ---
 
 <BaseLayout title={tr("styleguide.title")} lang={locale} noindex>
@@ -37,10 +39,10 @@ const topics = [
 
     <h2>{tr("styleguide.topics")}</h2>
     <ul class="swatches">
-      {topics.map((token) => (
-        <li>
-          <span class="swatch" style={`background: var(${token})`} />
-          <code>{token}</code>
+      {topics.map((topic) => (
+        <li data-topic-colors style={topicColors(topic)}>
+          <span class="swatch" style="background: var(--topic-color)" />
+          <code>{topic.id}</code>
         </li>
       ))}
     </ul>
@@ -58,7 +60,7 @@ const topics = [
     <MathSample />
 
     <h2>{tr("styleguide.blocks")}</h2>
-    <article style="--topic-color: var(--topic-number-theory)">
+    <article data-topic-colors style={topicColors(sampleTopic)}>
       <BlocksSample components={sessionBlocks} />
     </article>
   </Container>

@@ -57,7 +57,7 @@ npm run new
 npm run dev
 ```
 
-Открой <http://localhost:4321/draft/NNN-slug/>, например `/draft/001-wilson/`. Это временная страница: на шаге 4.1 её заменит `/sessions/NNN-slug/`. Страница обновляется при сохранении файла.
+Открой <http://localhost:4321/sessions/NNN-slug/>, например `/sessions/001-wilson/`. Страница обновляется при сохранении файла.
 
 ### 4. Проверить и закоммитить
 

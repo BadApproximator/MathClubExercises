@@ -1,14 +1,24 @@
 ---
 // MDX block for a problem statement: "main" is tinted with the topic color, "homework" is a bordered card.
+// reviewDate (ISO date) is set by remarkHomeworkReview for homework without a <Solution> yet.
 import { t, type Locale } from "@shared/i18n";
+import { formatDate } from "@shared/lib/format-date";
 
 interface Props {
   kind: "main" | "homework";
+  reviewDate?: string;
   locale?: Locale;
 }
 
-const { kind, locale = "ru" } = Astro.props;
+const { kind, reviewDate, locale = "ru" } = Astro.props;
 const tr = t(locale);
+
+// Fail the build with a clear message instead of rendering "Invalid Date".
+const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+const reviewAt = reviewDate === undefined ? undefined : new Date(reviewDate);
+if (reviewDate !== undefined && (!isoDate.test(reviewDate) || Number.isNaN(reviewAt?.getTime()))) {
+  throw new Error(`Problem: reviewDate "${reviewDate}" — не дата ГГГГ-ММ-ДД`);
+}
 ---
 
 <section class:list={["problem", kind]}>
@@ -16,6 +26,13 @@ const tr = t(locale);
   <div class="content">
     <slot />
   </div>
+  {
+    reviewDate && reviewAt && (
+      <p class="pending">
+        {tr("session.solutionPending")} <time datetime={reviewDate}>{formatDate(reviewAt, locale)}</time>
+      </p>
+    )
+  }
 </section>
 
 <style>
@@ -50,5 +67,15 @@ const tr = t(locale);
 
   .content > :global(:last-child) {
     margin-bottom: 0;
+  }
+
+  .pending {
+    margin: var(--space-4) 0 0;
+    padding: var(--space-2) var(--space-4);
+    border: var(--border-width) dashed var(--color-text-muted);
+    border-radius: var(--radius-block);
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
   }
 </style>

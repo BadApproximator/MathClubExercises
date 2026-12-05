@@ -1,0 +1,46 @@
+---
+// Topic badge: a pill link to the topic page with a dot in the topic color and the topic title.
+import type { Locale } from "@shared/i18n";
+import type { Topic } from "../model/types";
+
+interface Props {
+  topic: Topic;
+  locale?: Locale;
+}
+
+const { topic, locale = "ru" } = Astro.props;
+// The badge sets its own topic colors so it works on any page, not only inside a topic wrapper.
+const topicColors = `--topic-light: ${topic.color.light}; --topic-dark: ${topic.color.dark}`;
+---
+
+<a class="badge" href={`/topics/${topic.id}/`} data-topic-colors style={topicColors}>
+  <span class="dot" aria-hidden="true"></span>
+  {topic.title[locale]}
+</a>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: 999px;
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    line-height: var(--heading-leading);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .badge:hover {
+    border-color: var(--topic-color);
+  }
+
+  .dot {
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    border-radius: 50%;
+    background: var(--topic-color);
+  }
+</style>

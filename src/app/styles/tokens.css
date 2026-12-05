@@ -17,6 +17,8 @@
   --h3-size: 1.4375rem;
   --h4-size: 1.1875rem;
   --heading-leading: 1.2;
+  --hero-title-size: clamp(2rem, 1.46rem + 2.38vw, 3.25rem); /* session title: 32px at 360px viewport up to 52px at ~1200px */
+  --hero-title-tracking: -0.02em;
 
   /* Spacing */
   --space-1: 0.25rem;

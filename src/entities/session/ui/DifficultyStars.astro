@@ -1,0 +1,37 @@
+---
+// Session difficulty as stars (★★☆): visual only, the accessible name comes from the dictionary.
+import { t, type Locale } from "@shared/i18n";
+import type { Difficulty } from "../model/types";
+
+interface Props {
+  difficulty: Difficulty;
+  locale?: Locale;
+}
+
+const MAX_DIFFICULTY = 3;
+
+const { difficulty, locale = "ru" } = Astro.props;
+const label = t(locale)("session.difficulty").replace("{n}", String(difficulty));
+---
+
+<span class="stars" role="img" aria-label={label}>
+  <span class="filled">{"★".repeat(difficulty)}</span><span class="empty"
+    >{"☆".repeat(MAX_DIFFICULTY - difficulty)}</span
+  >
+</span>
+
+<style>
+  .stars {
+    font-family: var(--font-ui);
+    letter-spacing: var(--label-tracking);
+    white-space: nowrap;
+  }
+
+  .filled {
+    color: var(--topic-color);
+  }
+
+  .empty {
+    color: var(--color-text-muted);
+  }
+</style>

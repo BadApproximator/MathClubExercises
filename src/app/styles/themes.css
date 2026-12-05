@@ -11,12 +11,6 @@
   --color-link: #2f5d8a;
   --color-card: #ffffff;
   --topic-label-strength: 75%; /* share of topic color in labels, rest is black */
-
-  --topic-number-theory: #b5523b;
-  --topic-linear-algebra: #2f5d8a;
-  --topic-calculus: #3c7a57;
-  --topic-probability: #6a4c93;
-  --topic-geometry: #a67c1f;
 }
 
 [data-theme="dark"] {
@@ -29,12 +23,6 @@
   --color-link: #6cb4ff;
   --color-card: var(--color-surface);
   --topic-label-strength: 100%;
-
-  --topic-number-theory: #ff8b6b;
-  --topic-linear-algebra: #6cb4ff;
-  --topic-calculus: #7bd89a;
-  --topic-probability: #b99cff;
-  --topic-geometry: #ffcb5c;
 }
 
 /* No-JS fallback: same values as [data-theme="dark"]. */
@@ -49,12 +37,6 @@
     --color-link: #6cb4ff;
     --color-card: var(--color-surface);
     --topic-label-strength: 100%;
-
-    --topic-number-theory: #ff8b6b;
-    --topic-linear-algebra: #6cb4ff;
-    --topic-calculus: #7bd89a;
-    --topic-probability: #b99cff;
-    --topic-geometry: #ffcb5c;
   }
 }
 

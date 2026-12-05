@@ -1,3 +1,4 @@
-// Public API of the topic entity: types and data access.
+// Public API of the topic entity: types, data access and UI.
 export type { Topic, TopicId } from "./model/types";
 export { getTopics, getTopic } from "./api/get-topics";
+export { default as TopicBadge } from "./ui/TopicBadge.astro";

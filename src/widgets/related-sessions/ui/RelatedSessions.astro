@@ -1,0 +1,87 @@
+---
+// "More on this topic": a card linking to the topic page and the related sessions (the limit is set by getRelated).
+import type { Session } from "@entities/session";
+import type { Topic } from "@entities/topic";
+import { t, type Locale } from "@shared/i18n";
+
+interface Props {
+  topic: Topic;
+  sessions: readonly Session[];
+  locale: Locale;
+}
+
+const { topic, sessions, locale } = Astro.props;
+const tr = t(locale);
+// Inline topic colors so --topic-color resolves for the accent stripe (see themes.css).
+const topicColors = `--topic-light: ${topic.color.light}; --topic-dark: ${topic.color.dark}`;
+---
+
+<section class="related" data-topic-colors style={topicColors}>
+  <a class="card" href={`/topics/${topic.id}/`}>
+    {tr("session.related")} · {topic.title[locale]} <span aria-hidden="true">→</span>
+  </a>
+  {
+    sessions.length > 0 && (
+      <ul>
+        {sessions.map((session) => (
+          <li>
+            <a href={`/sessions/${session.slug}/`}>
+              <span class="number">{`${tr("session.numberMark")}${session.number}`}</span>
+              {session.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</section>
+
+<style>
+  .related {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .card {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--tap-min);
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-inline-start: var(--stripe-width) solid var(--topic-color);
+    border-radius: var(--radius-block);
+    background: var(--color-card);
+    font-family: var(--font-ui);
+    font-size: var(--text-ui);
+    font-weight: var(--weight-medium);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .card:hover {
+    color: var(--color-link);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: flex;
+    gap: var(--space-2);
+    color: var(--color-link);
+  }
+
+  .number {
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+</style>
