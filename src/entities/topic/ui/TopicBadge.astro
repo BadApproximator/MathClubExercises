@@ -1,22 +1,33 @@
 ---
-// Topic badge: a pill link to the topic page with a dot in the topic color and the topic title.
+// Topic badge: a pill with a dot in the topic color and the topic title.
+// Links to the topic page by default; link={false} renders a plain span for use inside another link.
 import type { Locale } from "@shared/i18n";
 import type { Topic } from "../model/types";
 
 interface Props {
   topic: Topic;
   locale?: Locale;
+  link?: boolean;
 }
 
-const { topic, locale = "ru" } = Astro.props;
+const { topic, locale = "ru", link = true } = Astro.props;
 // The badge sets its own topic colors so it works on any page, not only inside a topic wrapper.
 const topicColors = `--topic-light: ${topic.color.light}; --topic-dark: ${topic.color.dark}`;
 ---
 
-<a class="badge" href={`/topics/${topic.id}/`} data-topic-colors style={topicColors}>
-  <span class="dot" aria-hidden="true"></span>
-  {topic.title[locale]}
-</a>
+{
+  link ? (
+    <a class="badge" href={`/topics/${topic.id}/`} data-topic-colors style={topicColors}>
+      <span class="dot" aria-hidden="true" />
+      {topic.title[locale]}
+    </a>
+  ) : (
+    <span class="badge" data-topic-colors style={topicColors}>
+      <span class="dot" aria-hidden="true" />
+      {topic.title[locale]}
+    </span>
+  )
+}
 
 <style>
   .badge {
@@ -25,7 +36,7 @@ const topicColors = `--topic-light: ${topic.color.light}; --topic-dark: ${topic.
     gap: var(--space-2);
     padding: var(--space-1) var(--space-3);
     border: var(--border-width) solid var(--color-border);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     font-family: var(--font-ui);
     font-size: var(--text-small);
     line-height: var(--heading-leading);
@@ -33,7 +44,7 @@ const topicColors = `--topic-light: ${topic.color.light}; --topic-dark: ${topic.
     text-decoration: none;
   }
 
-  .badge:hover {
+  a.badge:hover {
     border-color: var(--topic-color);
   }
 

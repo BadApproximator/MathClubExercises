@@ -21,4 +21,5 @@ export interface Session {
   difficulty: Difficulty;
   links: { video?: URL; post?: URL };
   literature: LiteratureItem[];
+  problemCount: number; // number of <Problem> blocks in the body
 }

@@ -67,6 +67,43 @@ async function validateSessions(entries: SessionEntry[]): Promise<void> {
   }
 }
 
+const MDX_COMMENT = /\{\/\*[\s\S]*?\*\/\}/g;
+// A run of N backticks closed by a run of exactly N backticks (CommonMark code span).
+const INLINE_CODE = /(`+)[\s\S]*?(?<!`)\1(?!`)/g;
+const FENCE_OPEN = /^ {0,3}(`{3,}|~{3,})/;
+const PROBLEM_TAG = /<Problem[\s>/]/g;
+
+// Drops fenced code blocks (``` or ~~~); an unclosed fence runs to the end of the body.
+function stripFencedCode(body: string): string {
+  const kept: string[] = [];
+  let fence: string | undefined;
+  for (const line of body.split("\n")) {
+    if (fence === undefined) {
+      const open = FENCE_OPEN.exec(line);
+      if (open) {
+        fence = open[1];
+      } else {
+        kept.push(line);
+      }
+    } else {
+      // Closing fence: same character, at least as long, nothing but spaces after it.
+      const trimmed = line.trim();
+      const char = fence.charAt(0);
+      if (/^ {0,3}\S/.test(line) && trimmed.length >= fence.length && [...trimmed].every((c) => c === char)) {
+        fence = undefined;
+      }
+    }
+  }
+  return kept.join("\n");
+}
+
+// Counted from the raw body. Not counted: <Problem inside MDX comments {/* */}
+// (the template's commented examples), fenced code blocks (``` and ~~~) and inline code `…`.
+function countProblems(body: string): number {
+  const text = stripFencedCode(body).replace(MDX_COMMENT, "").replace(INLINE_CODE, "");
+  return text.match(PROBLEM_TAG)?.length ?? 0;
+}
+
 function toSession(entry: SessionEntry, lang: Locale): Session {
   const { folder } = splitId(entry.id);
   const { number, title, date, topic, difficulty, links, literature = [] } = entry.data;
@@ -87,6 +124,7 @@ function toSession(entry: SessionEntry, lang: Locale): Session {
       ({ author, title: bookTitle, note }): LiteratureItem =>
         note === undefined ? { author, title: bookTitle } : { author, title: bookTitle, note },
     ),
+    problemCount: countProblems(entry.body ?? ""),
   };
 }
 

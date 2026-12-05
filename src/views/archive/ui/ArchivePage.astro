@@ -1,0 +1,78 @@
+---
+// Archive page "/sessions/": title, lead with session and problem counts, topic filter and sessions grouped by month.
+import { BaseLayout } from "@app/layouts";
+import type { Session } from "@entities/session";
+import { getTopics } from "@entities/topic";
+import { t, type Locale } from "@shared/i18n";
+import { pluralize } from "@shared/lib/plural";
+import { Container } from "@shared/ui/container";
+import { SessionArchive } from "@widgets/session-archive";
+import { TopicFilter } from "@widgets/topic-filter";
+
+interface Props {
+  sessions: readonly Session[];
+  locale: Locale;
+}
+
+const { sessions, locale } = Astro.props;
+const tr = t(locale);
+const topics = await getTopics();
+
+const problemCount = sessions.reduce((sum, session) => sum + session.problemCount, 0);
+const sessionsText = pluralize(sessions.length, locale, {
+  one: tr("archive.sessions.one"),
+  few: tr("archive.sessions.few"),
+  many: tr("archive.sessions.many"),
+  other: tr("archive.sessions.many"),
+}).replace("{n}", String(sessions.length));
+const problemsText = pluralize(problemCount, locale, {
+  one: tr("archive.problems.one"),
+  few: tr("archive.problems.few"),
+  many: tr("archive.problems.many"),
+  other: tr("archive.problems.many"),
+}).replace("{n}", String(problemCount));
+const lead = tr("archive.lead").replace("{sessions}", sessionsText).replace("{problems}", problemsText);
+---
+
+<BaseLayout title={tr("archive.pageTitle")} lang={locale}>
+  <Container size="page">
+    <div class="page">
+      <header class="intro">
+        <h1>{tr("archive.title")}</h1>
+        <p class="lead">{lead}</p>
+      </header>
+      <TopicFilter topics={topics} locale={locale} />
+      <SessionArchive sessions={sessions} topics={topics} locale={locale} />
+    </div>
+  </Container>
+</BaseLayout>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-block: var(--space-5) var(--space-6);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--hero-title-size);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--hero-title-tracking);
+    line-height: var(--heading-leading);
+  }
+
+  .lead {
+    margin: 0;
+    max-inline-size: 36em;
+    font-size: var(--text-size);
+    color: var(--color-text-muted);
+  }
+</style>

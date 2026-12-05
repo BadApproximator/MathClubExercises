@@ -1,0 +1,91 @@
+---
+// Topic filter: plain links as pills ("all topics" plus one per topic), the current one marked with aria-current.
+import type { Topic, TopicId } from "@entities/topic";
+import { t, type Locale } from "@shared/i18n";
+
+interface Props {
+  topics: readonly Topic[];
+  current?: TopicId;
+  locale: Locale;
+}
+
+const { topics, current, locale } = Astro.props;
+const tr = t(locale);
+const ordered = [...topics].sort((a, b) => a.order - b.order);
+
+// Inline topic colors so --topic-color resolves for the dot (see themes.css).
+function topicColors(topic: Topic): string {
+  return `--topic-light: ${topic.color.light}; --topic-dark: ${topic.color.dark}`;
+}
+---
+
+<nav aria-label={tr("archive.filterLabel")}>
+  <ul>
+    <li>
+      <a class="pill" href="/sessions/" aria-current={current === undefined ? "page" : undefined}>
+        {tr("archive.allTopics")}
+      </a>
+    </li>
+    {
+      ordered.map((topic) => (
+        <li>
+          <a
+            class="pill"
+            href={`/topics/${topic.id}/`}
+            aria-current={topic.id === current ? "page" : undefined}
+            data-topic-colors
+            style={topicColors(topic)}
+          >
+            <span class="dot" aria-hidden="true" />
+            {topic.title[locale]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: var(--tap-min);
+    padding: 0 var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-card);
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .pill:hover {
+    border-color: var(--color-text-muted);
+  }
+
+  .pill[aria-current="page"] {
+    border-color: var(--color-text);
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .dot {
+    flex: none;
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    border-radius: 50%;
+    background: var(--topic-color);
+  }
+</style>

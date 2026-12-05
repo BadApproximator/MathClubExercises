@@ -1,0 +1,9 @@
+---
+// Route "/sessions/": archive of all Russian sessions, rendered by the archive view.
+import { getSessions } from "@entities/session";
+import { ArchivePage } from "@views/archive";
+
+const sessions = await getSessions("ru");
+---
+
+<ArchivePage sessions={sessions} locale="ru" />

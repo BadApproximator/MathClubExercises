@@ -263,6 +263,7 @@ export interface Session {
   difficulty: Difficulty;
   links: { video?: URL; post?: URL };
   literature: LiteratureItem[];
+  problemCount: number; // <Problem> in the MDX body; comments and code are not counted (api)
 }
 ```
 

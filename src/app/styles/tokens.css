@@ -62,6 +62,15 @@
   --block-padding-figure: 1.25rem; /* 20px */
   --remark-text-size: 1.125rem; /* 18px */
   --caption-size: 0.875rem; /* 14px */
+
+  /* Pills: topic badge, topic filter */
+  --radius-pill: 999px; /* fully rounded ends */
+
+  /* Session archive */
+  --month-label-tracking: 0.08em; /* uppercase month heading */
+  --archive-meta-width: 110px; /* "No. · date" column */
+  --archive-title-basis: 320px; /* title wraps below this width */
+  --archive-title-size: 1.25rem; /* 20px */
 }
 
 @media (max-width: 40rem) {

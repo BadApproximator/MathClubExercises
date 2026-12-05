@@ -12,3 +12,16 @@ export function formatDate(date: Date, locale: Locale): string {
 export function toIsoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
+
+// Short day and month for archive rows, e.g. "19 нояб." (UTC, see formatDate).
+export function formatShortDate(date: Date, locale: Locale): string {
+  return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" }).format(date);
+}
+
+// Month heading for archive groups, e.g. "Ноябрь 2026": nominative month, capitalized, no "г." suffix.
+export function formatMonthYear(date: Date, locale: Locale): string {
+  const parts = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).formatToParts(date);
+  const month = parts.find((part) => part.type === "month")?.value ?? "";
+  const year = parts.find((part) => part.type === "year")?.value ?? "";
+  return `${month.charAt(0).toLocaleUpperCase(locale)}${month.slice(1)} ${year}`;
+}

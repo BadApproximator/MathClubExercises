@@ -15,4 +15,6 @@
 
 - 2026-12-05 — 4.1 Страница занятия `/sessions/<slug>/`: `views/session`, виджеты session-hero, session-pager, related-sessions, `entities/session/model/navigation`, TopicBadge, DifficultyStars, LiteratureList, плашка разбора домашки (`remark-homework-review`); цвета тем только в `topics.yaml`, `/draft/` удалён. Вид проверен владельцем (коммит — у владельца).
 
-Следующий шаг: 4.2 Архив занятий.
+- 2026-12-05 — 4.2 Архив `/sessions/`: `views/archive`, виджеты `session-archive` (`lib/group-by-month`) и `topic-filter`, `shared/lib/plural`, `formatShortDate`/`formatMonthYear`, `Session.problemCount`, `TopicBadge link={false}`, токены архива и `--radius-pill`. Отложено: общий хелпер `topicColorStyle(topic)` вместо ручной сборки `--topic-light/--topic-dark` в пяти местах (коммит — у владельца).
+
+Следующий шаг: 4.3 Страницы тем.
