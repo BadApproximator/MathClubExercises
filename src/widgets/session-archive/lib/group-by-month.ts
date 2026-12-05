@@ -1,15 +1,10 @@
 // Groups sessions into calendar months for the archive: newest month first, newest session first inside.
-import type { Session } from "@entities/session";
+import { compareNewestFirst, type Session } from "@entities/session";
 
 export interface MonthGroup {
   key: string; // "2026-11", unique per group
   month: Date; // first day of the month, UTC
   sessions: Session[];
-}
-
-// Newest first: by date, then by number for sessions on the same day.
-function compareNewestFirst(a: Session, b: Session): number {
-  return b.date.getTime() - a.date.getTime() || b.number - a.number;
 }
 
 // Content dates have no time part, so year and month are taken in UTC (as in shared/lib/format-date).

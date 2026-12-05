@@ -1,0 +1,73 @@
+---
+// Topics page "/topics/": title, lead, topic tiles and a note linking to the full archive.
+import { BaseLayout } from "@app/layouts";
+import type { Session } from "@entities/session";
+import { getTopics } from "@entities/topic";
+import { t, type Locale } from "@shared/i18n";
+import { Container } from "@shared/ui/container";
+import { TopicTiles } from "@widgets/topic-tiles";
+
+interface Props {
+  sessions: readonly Session[];
+  locale: Locale;
+}
+
+const { sessions, locale } = Astro.props;
+const tr = t(locale);
+const topics = await getTopics();
+
+// The note embeds a link in the middle of the sentence: split around the placeholder.
+const [noteBefore = "", noteAfter = ""] = tr("topics.archiveNote").split("{link}");
+---
+
+<BaseLayout title={tr("topics.pageTitle")} lang={locale}>
+  <Container size="page">
+    <div class="page">
+      <header class="intro">
+        <h1>{tr("topics.title")}</h1>
+        <p class="lead">{tr("topics.lead")}</p>
+      </header>
+      <TopicTiles topics={topics} sessions={sessions} locale={locale} />
+      <p class="note">
+        {noteBefore}<a href="/sessions/">{tr("topics.archiveLink")}</a>{noteAfter}
+      </p>
+    </div>
+  </Container>
+</BaseLayout>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-block: var(--space-5) var(--space-6);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--page-title-size);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--hero-title-tracking);
+    line-height: var(--heading-leading);
+  }
+
+  .lead {
+    margin: 0;
+    max-inline-size: 36em;
+    font-size: var(--text-size);
+    color: var(--color-text-muted);
+  }
+
+  .note {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+</style>

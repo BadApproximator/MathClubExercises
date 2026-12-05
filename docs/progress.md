@@ -17,4 +17,6 @@
 
 - 2026-12-05 — 4.2 Архив `/sessions/`: `views/archive`, виджеты `session-archive` (`lib/group-by-month`) и `topic-filter`, `shared/lib/plural`, `formatShortDate`/`formatMonthYear`, `Session.problemCount`, `TopicBadge link={false}`, токены архива и `--radius-pill`. Отложено: общий хелпер `topicColorStyle(topic)` вместо ручной сборки `--topic-light/--topic-dark` в пяти местах (коммит — у владельца).
 
-Следующий шаг: 4.3 Страницы тем.
+- 2026-12-05 — 4.3 Страницы тем `/topics/` и `/topics/<id>/`: `views/topic` (`TopicsPage`, `TopicPage`, `model/collect-literature`), виджет `topic-tiles`, `SessionRow`/`SessionList` в `session-archive`, `compareNewestFirst` в `entities/session`, `topicColorStyle`, `formatShortDateYear`, токены страниц тем. Повтор книги проверен на временной правке. Открыто у владельца: фильтр тем на странице темы, размер h1 архива 52 vs 48px (коммит — у владельца).
+
+Следующий шаг: 4.4 Главная.

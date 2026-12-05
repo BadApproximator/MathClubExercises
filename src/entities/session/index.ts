@@ -9,6 +9,7 @@ import Theorem from "./ui/blocks/Theorem.astro";
 export type { Difficulty, LiteratureItem, Session } from "./model/types";
 export { getSessions, getSession, getLatestSession, renderSession } from "./api/get-sessions";
 export { getNeighbors, getRelated, type SessionNeighbors } from "./model/navigation";
+export { compareNewestFirst } from "./model/order";
 
 export const sessionBlocks = { Problem, Hint, Solution, Remark, Theorem, Figure };
 export { default as DifficultyStars } from "./ui/DifficultyStars.astro";

@@ -71,6 +71,18 @@
   --archive-meta-width: 110px; /* "No. · date" column */
   --archive-title-basis: 320px; /* title wraps below this width */
   --archive-title-size: 1.25rem; /* 20px */
+
+  /* Page titles and topic tiles */
+  --page-title-size: clamp(2rem, 1.35rem + 2.86vw, 3rem); /* 32px at 360px viewport up to 48px at ~920px */
+  --radius-card: 12px;
+  --tile-min: 190px; /* minimum tile width in the topics grid */
+  --tile-min-height: 200px;
+  --topic-stripe-width: 4px;
+  --section-title-size: 1.75rem; /* 28px */
+  --literature-width: 45rem; /* 720px */
+  --tile-padding: 1.25rem; /* 20px */
+  --tile-gap: 0.625rem; /* 10px */
+  --tile-dot: 0.75rem; /* 12px */
 }
 
 @media (max-width: 40rem) {

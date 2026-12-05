@@ -1,0 +1,9 @@
+---
+// Route "/topics/": list of all topics with Russian session counts, rendered by the topic view.
+import { getSessions } from "@entities/session";
+import { TopicsPage } from "@views/topic";
+
+const sessions = await getSessions("ru");
+---
+
+<TopicsPage sessions={sessions} locale="ru" />

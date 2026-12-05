@@ -1,0 +1,95 @@
+---
+// Topic tiles: a grid of links to topic pages with title, description and session count.
+import type { Session } from "@entities/session";
+import { topicColorStyle, type Topic } from "@entities/topic";
+import { t, type Locale } from "@shared/i18n";
+import { pluralize } from "@shared/lib/plural";
+
+interface Props {
+  topics: readonly Topic[];
+  sessions: readonly Session[];
+  locale: Locale;
+}
+
+const { topics, sessions, locale } = Astro.props;
+const tr = t(locale);
+const ordered = [...topics].sort((a, b) => a.order - b.order);
+
+function sessionsText(topic: Topic): string {
+  const n = sessions.filter((session) => session.topicId === topic.id).length;
+  return pluralize(n, locale, {
+    one: tr("archive.sessions.one"),
+    few: tr("archive.sessions.few"),
+    many: tr("archive.sessions.many"),
+    other: tr("archive.sessions.many"),
+  }).replace("{n}", String(n));
+}
+---
+
+<ul>
+  {
+    ordered.map((topic) => (
+      <li>
+        <a class="tile" href={`/topics/${topic.id}/`} data-topic-colors style={topicColorStyle(topic)}>
+          <span class="dot" aria-hidden="true" />
+          <span class="title">{topic.title[locale]}</span>
+          <span class="description">{topic.description[locale]}</span>
+          <span class="count">{sessionsText(topic)}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--tile-min), 1fr));
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+  }
+
+  .tile {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--tile-gap);
+    min-block-size: var(--tile-min-height);
+    padding: var(--tile-padding);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-card);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .dot {
+    flex: none;
+    inline-size: var(--tile-dot);
+    block-size: var(--tile-dot);
+    border-radius: 50%;
+    background: var(--topic-color);
+  }
+
+  .title {
+    font-size: var(--archive-title-size); /* 20px */
+    font-weight: var(--weight-semibold);
+  }
+
+  .description,
+  .count {
+    font-family: var(--font-ui);
+    font-size: var(--text-xsmall);
+    color: var(--color-text-muted);
+  }
+
+  .count {
+    margin-block-start: auto;
+  }
+</style>

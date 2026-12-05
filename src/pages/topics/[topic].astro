@@ -1,0 +1,15 @@
+---
+// Route "/topics/<id>/": one static page per topic from topics.yaml, rendered by the topic view.
+import { getSessions } from "@entities/session";
+import { getTopics } from "@entities/topic";
+import { TopicPage } from "@views/topic";
+
+export async function getStaticPaths() {
+  const [topics, sessions] = await Promise.all([getTopics(), getSessions("ru")]);
+  return topics.map((topic) => ({ params: { topic: topic.id }, props: { topic, sessions } }));
+}
+
+const { topic, sessions } = Astro.props;
+---
+
+<TopicPage topic={topic} sessions={sessions} locale="ru" />

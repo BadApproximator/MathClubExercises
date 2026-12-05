@@ -1,0 +1,143 @@
+---
+// Topic page "/topics/<id>/": header with topic stripe, all sessions of the topic and their merged literature.
+import { BaseLayout } from "@app/layouts";
+import { LiteratureList, type Session } from "@entities/session";
+import { topicColorStyle, type Topic } from "@entities/topic";
+import { t, type Locale } from "@shared/i18n";
+import { pluralize } from "@shared/lib/plural";
+import { Container } from "@shared/ui/container";
+import { SessionList } from "@widgets/session-archive";
+import { collectLiterature } from "../model/collect-literature";
+
+interface Props {
+  topic: Topic;
+  sessions: readonly Session[];
+  locale: Locale;
+}
+
+const { topic, sessions, locale } = Astro.props;
+const tr = t(locale);
+const title = topic.title[locale];
+
+const topicSessions = sessions.filter((session) => session.topicId === topic.id);
+const literature = collectLiterature(topicSessions);
+const countText = pluralize(topicSessions.length, locale, {
+  one: tr("archive.sessions.one"),
+  few: tr("archive.sessions.few"),
+  many: tr("archive.sessions.many"),
+  other: tr("archive.sessions.many"),
+}).replace("{n}", String(topicSessions.length));
+
+// The empty-state phrase embeds a link in the middle of the sentence: split around the placeholder.
+const [emptyBefore = "", emptyAfter = ""] = tr("topics.empty").split("{link}");
+---
+
+<BaseLayout title={tr("topics.topicPageTitle").replace("{topic}", title)} lang={locale}>
+  <Container size="page">
+    <div class="page" data-topic-colors style={topicColorStyle(topic)}>
+      <header class="intro">
+        <nav class="crumbs" aria-label={tr("session.breadcrumbsLabel")}>
+          <a href="/topics/">{tr("topics.breadcrumbs")}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{title}</span>
+        </nav>
+        <h1>{title}</h1>
+        <p class="description">{topic.description[locale]}</p>
+        <p class="count">{countText}</p>
+      </header>
+
+      <section class="section" aria-labelledby="sessions">
+        <h2 id="sessions">{tr("topics.sessions")}</h2>
+        {
+          topicSessions.length > 0 ? (
+            <SessionList sessions={topicSessions} topics={[topic]} locale={locale} />
+          ) : (
+            <p class="empty">
+              {emptyBefore}<a href="/sessions/">{tr("topics.emptyLink")}</a>{emptyAfter}
+            </p>
+          )
+        }
+      </section>
+
+      {
+        literature.length > 0 && (
+          <section class="section literature" aria-labelledby="literature">
+            <h2 id="literature">{tr("topics.literature")}</h2>
+            <p class="note">{tr("topics.literatureNote")}</p>
+            <LiteratureList items={literature} />
+          </section>
+        )
+      }
+    </div>
+  </Container>
+</BaseLayout>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-block: var(--space-5) var(--space-6);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-inline-start: var(--space-4);
+    border-inline-start: var(--topic-stripe-width) solid var(--topic-color);
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+
+  .crumbs a {
+    color: inherit;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--page-title-size);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--hero-title-tracking);
+    line-height: var(--heading-leading);
+  }
+
+  .description {
+    margin: 0;
+    max-inline-size: 36em;
+    font-size: var(--text-size);
+  }
+
+  .count,
+  .note,
+  .empty {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: var(--section-title-size);
+    font-weight: var(--weight-semibold);
+    line-height: var(--heading-leading);
+  }
+
+  .literature {
+    max-inline-size: var(--literature-width);
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+// Flat session list for a topic page: newest first, no month groups, no topic badge, dates with year.
+import { compareNewestFirst, type Session } from "@entities/session";
+import type { Topic } from "@entities/topic";
+import type { Locale } from "@shared/i18n";
+import SessionRow from "./SessionRow.astro";
+
+interface Props {
+  sessions: readonly Session[];
+  topics: readonly Topic[];
+  locale: Locale;
+}
+
+const { sessions, topics, locale } = Astro.props;
+const topicsById = new Map(topics.map((topic) => [topic.id, topic]));
+const sorted = [...sessions].sort(compareNewestFirst);
+---
+
+<ul>
+  {
+    sorted.map((session) => (
+      <li>
+        <SessionRow
+          session={session}
+          topic={topicsById.get(session.topicId)}
+          locale={locale}
+          showTopic={false}
+          withYear
+        />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

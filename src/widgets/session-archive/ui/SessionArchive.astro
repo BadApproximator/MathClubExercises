@@ -1,10 +1,11 @@
 ---
 // Session archive: sessions grouped by month, newest first; each row links to the session page.
-import { DifficultyStars, type Session } from "@entities/session";
-import { TopicBadge, type Topic } from "@entities/topic";
-import { formatMonthYear, formatShortDate } from "@shared/lib/format-date";
-import { t, type Locale } from "@shared/i18n";
+import type { Session } from "@entities/session";
+import type { Topic } from "@entities/topic";
+import { formatMonthYear } from "@shared/lib/format-date";
+import type { Locale } from "@shared/i18n";
 import { groupByMonth } from "../lib/group-by-month";
+import SessionRow from "./SessionRow.astro";
 
 interface Props {
   sessions: readonly Session[];
@@ -13,14 +14,8 @@ interface Props {
 }
 
 const { sessions, topics, locale } = Astro.props;
-const tr = t(locale);
 const topicsById = new Map(topics.map((topic) => [topic.id, topic]));
 const groups = groupByMonth(sessions);
-
-// Inline topic colors so --topic-color resolves for the stars (see themes.css).
-function topicColors(topic: Topic | undefined): string | undefined {
-  return topic && `--topic-light: ${topic.color.light}; --topic-dark: ${topic.color.dark}`;
-}
 ---
 
 <div class="archive">
@@ -29,23 +24,11 @@ function topicColors(topic: Topic | undefined): string | undefined {
       <section class="month">
         <h2>{formatMonthYear(group.month, locale)}</h2>
         <ul>
-          {group.sessions.map((session) => {
-            const topic = topicsById.get(session.topicId);
-            return (
-              <li>
-                <a class="row" href={`/sessions/${session.slug}/`} data-topic-colors style={topicColors(topic)}>
-                  <span class="meta">
-                    {`${tr("session.numberMark")}${session.number} · ${formatShortDate(session.date, locale)}`}
-                  </span>
-                  <span class="title">{session.title}</span>
-                  {topic && <TopicBadge topic={topic} locale={locale} link={false} />}
-                  <span class="difficulty">
-                    <DifficultyStars difficulty={session.difficulty} locale={locale} />
-                  </span>
-                </a>
-              </li>
-            );
-          })}
+          {group.sessions.map((session) => (
+            <li>
+              <SessionRow session={session} topic={topicsById.get(session.topicId)} locale={locale} />
+            </li>
+          ))}
         </ul>
       </section>
     ))
@@ -74,45 +57,5 @@ function topicColors(topic: Topic | undefined): string | undefined {
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-2) var(--space-4);
-    padding: var(--space-3) 0;
-    border-top: var(--border-width) solid var(--color-border);
-    color: var(--color-text);
-    text-decoration: none;
-  }
-
-  .row:hover .title {
-    color: var(--color-link);
-  }
-
-  .meta {
-    flex: 0 0 auto;
-    min-inline-size: var(--archive-meta-width);
-    font-family: var(--font-ui);
-    font-size: var(--text-small);
-    color: var(--color-text-muted);
-    white-space: nowrap;
-  }
-
-  .title {
-    flex: 1 1 var(--archive-title-basis);
-    font-size: var(--archive-title-size);
-    font-weight: var(--weight-medium);
-    line-height: var(--heading-leading);
-  }
-
-  .difficulty {
-    flex: 0 0 auto;
-    min-inline-size: var(--tap-min);
-    font-family: var(--font-ui);
-    font-size: var(--text-small);
-    color: var(--color-text-muted);
-    text-align: end;
   }
 </style>

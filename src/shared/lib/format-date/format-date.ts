@@ -18,6 +18,20 @@ export function formatShortDate(date: Date, locale: Locale): string {
   return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" }).format(date);
 }
 
+// Short date with year for topic page rows, e.g. "19 нояб. 2026": no "г." suffix (UTC, see formatDate).
+export function formatShortDateYear(date: Date, locale: Locale): string {
+  const parts = new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).formatToParts(date);
+  const day = parts.find((part) => part.type === "day")?.value ?? "";
+  const month = parts.find((part) => part.type === "month")?.value ?? "";
+  const year = parts.find((part) => part.type === "year")?.value ?? "";
+  return `${day} ${month} ${year}`;
+}
+
 // Month heading for archive groups, e.g. "Ноябрь 2026": nominative month, capitalized, no "г." suffix.
 export function formatMonthYear(date: Date, locale: Locale): string {
   const parts = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).formatToParts(date);
