@@ -1,0 +1,43 @@
+---
+// Temporary draft view of a session body (title, number, date, topic, MDX content) for checking content.
+// Delete together with src/pages/draft/ in step 4.1, when the real session page appears.
+import { BaseLayout } from "@app/layouts";
+import { renderSession, sessionBlocks, type Session } from "@entities/session";
+import { getTopic } from "@entities/topic";
+import { t } from "@shared/i18n";
+import { formatDate, toIsoDate } from "@shared/lib/format-date";
+import { Container } from "@shared/ui/container";
+
+interface Props {
+  session: Session;
+}
+
+const { session } = Astro.props;
+const locale = session.lang;
+const tr = t(locale);
+
+const topic = await getTopic(session.topicId);
+if (!topic) {
+  throw new Error(`Занятие ${session.id}: темы "${session.topicId}" нет в topics.yaml.`);
+}
+
+const { Content } = await renderSession(session);
+const topicColors = `--topic-light: ${topic.color.light}; --topic-dark: ${topic.color.dark}`;
+---
+
+<BaseLayout title={session.title} lang={locale} noindex>
+  <Container size="text">
+    <article data-topic-colors style={topicColors}>
+      <h1>{session.title}</h1>
+      <dl class="meta">
+        <dt>{tr("session.number")}</dt>
+        <dd>{session.number}</dd>
+        <dt>{tr("session.date")}</dt>
+        <dd><time datetime={toIsoDate(session.date)}>{formatDate(session.date, locale)}</time></dd>
+        <dt>{tr("session.topic")}</dt>
+        <dd>{topic.title[locale]}</dd>
+      </dl>
+      <Content components={sessionBlocks} />
+    </article>
+  </Container>
+</BaseLayout>

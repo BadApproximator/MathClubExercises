@@ -10,7 +10,8 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "new": "node scripts/new-session.ts"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/hast": "^3.0.5",
+    "@types/node": "^22.20.7",
     "@types/unist": "^3.0.3",
     "typescript": "^6.0.3",
     "vfile": "^6.0.3"

@@ -14,6 +14,8 @@
   - `name:` в `SKILL.md` должен совпадать с именем папки; встроенная команда `/code-review` перекрывает скил с таким же именем.
 - **Git Bash на Windows:** в путях `\` — экранирование. `git diff > ..\file.diff` создаёт файл `..file.diff` в проекте. Писать `../file.diff`. Диффы не коммитить.
 - **`Select-String` в PowerShell не различает регистр** по умолчанию — для `git ls-files -v` нужен `-CaseSensitive`.
-- **Цвета тем в двух местах:** `src/content/topics.yaml` (шаг 3.1) и `src/app/styles/themes.css` (шаг 2.1). Пока меняешь цвет — правь оба. На шаге 4.1 страница занятия начнёт передавать `--topic-light/--topic-dark` из yaml, тогда цвета тем из `themes.css` убрать.
+- **Цвета тем в двух местах:** `src/content/topics.yaml` и `src/app/styles/themes.css` (`--topic-<id>`). Страница `/draft/` уже берёт цвет из yaml (`--topic-light/--topic-dark` + `[data-topic-colors]` в `themes.css`). Пока меняешь цвет — правь оба места; на шаге 4.1 убрать `--topic-<id>` из `themes.css`.
 - **`reference("topics")` не ломает сборку.** Astro 7 на несуществующую тему пишет `[ERROR] Invalid content reference …` в лог, но сборка завершается с кодом 0. Настоящая проверка — в `getSessions` (`entities/session/api`); она работает, только пока `getSessions` вызывается при сборке (сейчас — из `src/pages/index.astro`).
 - **Подписи блоков занятия всегда на русском.** Блоки берут `locale = "ru"` по умолчанию, а через `components` в MDX язык не передаётся. До включения второго языка (`index.en.mdx`) решить, как передать locale (обёртки в `sessionBlocks` на каждый язык или контекст страницы).
+- **`npm run new` в Git Bash.** Ctrl+C или конец ввода — выход с кодом 130, папка не создаётся. При вводе через pipe ответы повторяются на экране, только если вывод — терминал.
+- **Временная страница `/draft/<slug>/`** (с `noindex`) — для просмотра занятия до шага 4.1. На шаге 4.1 удалить `src/pages/draft/` и `src/views/session-draft/`.

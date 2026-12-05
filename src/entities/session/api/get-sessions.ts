@@ -1,6 +1,6 @@
 // Data access for sessions: validates the whole collection and turns entries into Session models.
 // Cross-entry checks live here because Zod validates one entry at a time.
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, getEntry, render, type CollectionEntry, type RenderResult } from "astro:content";
 import { getTopics } from "@entities/topic/@x/session";
 import type { Locale } from "@shared/i18n";
 import type { LiteratureItem, Session } from "../model/types";
@@ -109,4 +109,13 @@ export async function getSession(lang: Locale, slug: string): Promise<Session | 
 export async function getLatestSession(lang: Locale): Promise<Session | undefined> {
   const sessions = await getSessions(lang);
   return sessions.at(-1);
+}
+
+// Compiles the session body; pass sessionBlocks to the returned Content as `components`.
+export async function renderSession(session: Session): Promise<RenderResult> {
+  const entry = await getEntry("sessions", session.id);
+  if (!entry) {
+    throw new Error(`Занятие ${session.id}: файл не найден в коллекции sessions.`);
+  }
+  return render(entry);
 }

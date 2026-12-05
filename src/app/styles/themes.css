@@ -63,6 +63,22 @@
   --topic-color: var(--color-link);
 }
 
+/* A wrapper with data-topic-colors sets --topic-light/--topic-dark inline (from topics.yaml);
+   pick the pair for the active theme. */
+[data-topic-colors] {
+  --topic-color: var(--topic-light);
+}
+
+[data-theme="dark"] [data-topic-colors] {
+  --topic-color: var(--topic-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) [data-topic-colors] {
+    --topic-color: var(--topic-dark);
+  }
+}
+
 /* Topic-derived colors. A var() in a custom property is resolved where it is declared,
    so declaring these only on :root would freeze them to the root --topic-color.
    Declaring them on every element makes them follow any wrapper that overrides --topic-color.

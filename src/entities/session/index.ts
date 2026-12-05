@@ -7,6 +7,6 @@ import Solution from "./ui/blocks/Solution.astro";
 import Theorem from "./ui/blocks/Theorem.astro";
 
 export type { Difficulty, LiteratureItem, Session } from "./model/types";
-export { getSessions, getSession, getLatestSession } from "./api/get-sessions";
+export { getSessions, getSession, getLatestSession, renderSession } from "./api/get-sessions";
 
 export const sessionBlocks = { Problem, Hint, Solution, Remark, Theorem, Figure };

@@ -18,6 +18,9 @@ export const ru = {
   "styleguide.textSample":
     "Для простого p каждый вычет 1, …, p − 1 имеет обратный, и только 1 и p − 1 обратны сами себе. Поэтому остальные сомножители разбиваются на пары.",
   "styleguide.uiSample": "Inter — интерфейс, метки и меню",
+  "session.number": "Занятие №",
+  "session.date": "Дата",
+  "session.topic": "Тема",
   "block.problem": "Условие",
   "block.hint": "Подсказка",
   "block.solution": "Решение",

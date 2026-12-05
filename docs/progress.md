@@ -11,5 +11,6 @@
 - 2026-12-04 — 2.4 Блоки занятия: `entities/session` с `sessionBlocks` (Problem, Hint, Solution, Remark, Theorem, Figure) по макету, номера рисунков при сборке (`shared/lib/remark-figure-numbers`), мини-занятие на `/styleguide` (коммит — у владельца).
 
 - 2026-12-05 — 3.1 Схема занятия и справочник тем: `topics.yaml` (5 тем), `content.config.ts` (topics, sessions, русские сообщения Zod), `entities/topic`, `entities/session` api/model с проверками по коллекции; вызов `getSessions` на главной (коммит — у владельца).
+- 2026-12-05 — 3.2 `npm run new` (`scripts/new-session.ts`, шаблон `scripts/templates/session/`), занятия 001 «Теорема Вильсона» и 002 «Нечётный город», временная страница `/draft/<slug>/`, `renderSession`, `shared/lib/format-date`, README «Как добавить занятие» (коммит — у владельца). Владелец добавил третье занятие (`003-hilbert-theory`) по README, проверка пройдена.
 
-Следующий шаг: 3.2 Шаблон занятия, `npm run new` и два настоящих занятия.
+Следующий шаг: 4.1 Страница занятия.

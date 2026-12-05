@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 60" width="300" height="60">
+  <line x1="10" y1="30" x2="290" y2="30" stroke-width="1.5" style="stroke: currentColor" />
+  <g style="fill: var(--topic-color, currentColor)">
+    <circle cx="40" cy="30" r="5" />
+    <circle cx="140" cy="30" r="5" />
+    <circle cx="240" cy="30" r="5" />
+  </g>
+  <g font-size="14" text-anchor="middle" style="fill: currentColor">
+    <text x="40" y="54">2</text>
+    <text x="140" y="54">7</text>
+    <text x="240" y="54">12</text>
+  </g>
+</svg>
