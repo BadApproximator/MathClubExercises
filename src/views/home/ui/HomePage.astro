@@ -1,16 +1,135 @@
 ---
-// Home page ("/"); placeholder until step 4.4.
+// Home page ("/"): problem of the week, topic cycle, recent sessions and a short note about the club.
 import { BaseLayout } from "@app/layouts";
-import { t } from "@shared/i18n";
+import { compareNewestFirst, getProblemStatements, type Session } from "@entities/session";
+import { getNextTopic, getTopics } from "@entities/topic";
+import { t, type Locale } from "@shared/i18n";
 import { Container } from "@shared/ui/container";
+import { SessionList } from "@widgets/session-archive";
+import { TopicTiles } from "@widgets/topic-tiles";
+import { WeekProblem } from "@widgets/week-problem";
 
-const locale = "ru";
+interface Props {
+  sessions: readonly Session[];
+  locale: Locale;
+}
+
+const RECENT_COUNT = 5;
+
+const { sessions, locale } = Astro.props;
 const tr = t(locale);
+const topics = await getTopics();
+
+const [latest, ...rest] = [...sessions].sort(compareNewestFirst);
+const recent = rest.slice(0, RECENT_COUNT);
+const latestTopic = latest && topics.find((topic) => topic.id === latest.topicId);
+const statements = latest ? await getProblemStatements(latest) : undefined;
+const nextTopic = latest ? getNextTopic(topics, latest.topicId) : undefined;
 ---
 
 <BaseLayout title={tr("site.name")} lang={locale}>
-  <Container size="text">
-    <h1>{tr("site.name")}</h1>
-    <p>{tr("home.wip")}</p>
+  <Container size="page">
+    <div class="page">
+      {
+        latest && latestTopic && statements && (
+          <WeekProblem session={latest} topic={latestTopic} statements={statements} locale={locale} />
+        )
+      }
+
+      <section class="section" aria-labelledby="home-cycle">
+        <div class="section-head">
+          <h2 id="home-cycle">{tr("home.cycleTitle")}</h2>
+          <p class="aside">{tr("home.cycleNote")}</p>
+        </div>
+        <TopicTiles
+          topics={topics}
+          sessions={sessions}
+          locale={locale}
+          current={latest?.topicId}
+          next={nextTopic?.id}
+        />
+      </section>
+
+      {
+        recent.length > 0 && (
+          <section class="section" aria-labelledby="home-past">
+            <div class="section-head">
+              <h2 id="home-past">{tr("home.pastTitle")}</h2>
+              <a class="aside" href="/sessions/">
+                {tr("home.archiveLink")}
+              </a>
+            </div>
+            <SessionList sessions={recent} topics={topics} locale={locale} showTopic withYear={false} />
+          </section>
+        )
+      }
+
+      <section class="about" aria-labelledby="home-about">
+        <h2 id="home-about">{tr("home.aboutTitle")}</h2>
+        <p>{tr("home.aboutText")}</p>
+        <a href="/about/">{tr("home.aboutLink")}</a>
+      </section>
+    </div>
   </Container>
 </BaseLayout>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--home-section-gap);
+    padding-block: var(--space-5) var(--space-6);
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: var(--section-title-size);
+    font-weight: var(--weight-semibold);
+    line-height: var(--heading-leading);
+  }
+
+  .aside {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+
+  a.aside {
+    color: var(--color-link);
+  }
+
+  .about {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+
+  .about p {
+    margin: 0;
+    max-inline-size: var(--measure);
+  }
+
+  .about a {
+    font-family: var(--font-ui);
+    font-size: var(--text-ui);
+  }
+</style>

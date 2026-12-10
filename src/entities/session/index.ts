@@ -7,7 +7,14 @@ import Solution from "./ui/blocks/Solution.astro";
 import Theorem from "./ui/blocks/Theorem.astro";
 
 export type { Difficulty, LiteratureItem, Session } from "./model/types";
-export { getSessions, getSession, getLatestSession, renderSession } from "./api/get-sessions";
+export {
+  getSessions,
+  getSession,
+  getLatestSession,
+  renderSession,
+  getProblemStatements,
+  type ProblemStatements,
+} from "./api/get-sessions";
 export { getNeighbors, getRelated, type SessionNeighbors } from "./model/navigation";
 export { compareNewestFirst } from "./model/order";
 

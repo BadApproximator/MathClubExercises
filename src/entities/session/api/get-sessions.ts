@@ -3,6 +3,7 @@
 import { getCollection, getEntry, render, type CollectionEntry, type RenderResult } from "astro:content";
 import { getTopics } from "@entities/topic/@x/session";
 import type { Locale } from "@shared/i18n";
+import type { ProblemKind, ProblemStatement } from "@shared/lib/rehype-problem-statements";
 import type { LiteratureItem, Session } from "../model/types";
 
 type SessionEntry = CollectionEntry<"sessions">;
@@ -149,11 +150,67 @@ export async function getLatestSession(lang: Locale): Promise<Session | undefine
   return sessions.at(-1);
 }
 
-// Compiles the session body; pass sessionBlocks to the returned Content as `components`.
-export async function renderSession(session: Session): Promise<RenderResult> {
+async function getSessionEntry(session: Session): Promise<SessionEntry> {
   const entry = await getEntry("sessions", session.id);
   if (!entry) {
     throw new Error(`Занятие ${session.id}: файл не найден в коллекции sessions.`);
   }
-  return render(entry);
+  return entry;
+}
+
+// Compiles the session body; pass sessionBlocks to the returned Content as `components`.
+export async function renderSession(session: Session): Promise<RenderResult> {
+  return render(await getSessionEntry(session));
+}
+
+export interface ProblemStatements {
+  main: string;
+  homework?: { html: string; reviewDate?: string };
+}
+
+const PROBLEM_KINDS: readonly ProblemKind[] = ["main", "homework"];
+
+function isProblemStatement(value: unknown): value is ProblemStatement {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+  const kind: unknown = Reflect.get(value, "kind");
+  const html: unknown = Reflect.get(value, "html");
+  const reviewDate: unknown = Reflect.get(value, "reviewDate");
+  return (
+    PROBLEM_KINDS.some((problemKind) => problemKind === kind) &&
+    typeof html === "string" &&
+    (reviewDate === undefined || typeof reviewDate === "string")
+  );
+}
+
+// remarkPluginFrontmatter is untyped, so the shape set by the problem-extracting plugin is checked here.
+function readProblems(frontmatter: Record<string, unknown>): ProblemStatement[] {
+  const problems: unknown = frontmatter.problems;
+  if (!Array.isArray(problems)) {
+    return [];
+  }
+  return problems.filter(isProblemStatement);
+}
+
+// HTML of the first main and first homework problem, for the "Problem of the week" on the home page.
+export async function getProblemStatements(session: Session): Promise<ProblemStatements> {
+  const entry = await getSessionEntry(session);
+  const { remarkPluginFrontmatter } = await render(entry);
+  const problems = readProblems(remarkPluginFrontmatter);
+  const main = problems.find((problem) => problem.kind === "main");
+  if (!main) {
+    throw new Error(
+      `${describe(entry)}: нет задачи <Problem kind="main">, она нужна для «Задачи недели» на главной.`,
+    );
+  }
+  const homework = problems.find((problem) => problem.kind === "homework");
+  if (!homework) {
+    return { main: main.html };
+  }
+  const { html, reviewDate } = homework;
+  return {
+    main: main.html,
+    homework: reviewDate === undefined ? { html } : { html, reviewDate },
+  };
 }

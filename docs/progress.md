@@ -20,3 +20,5 @@
 - 2026-12-05 — 4.3 Страницы тем `/topics/` и `/topics/<id>/`: `views/topic` (`TopicsPage`, `TopicPage`, `model/collect-literature`), виджет `topic-tiles`, `SessionRow`/`SessionList` в `session-archive`, `compareNewestFirst` в `entities/session`, `topicColorStyle`, `formatShortDateYear`, токены страниц тем. Повтор книги проверен на временной правке. Открыто у владельца: фильтр тем на странице темы, размер h1 архива 52 vs 48px (коммит — у владельца).
 
 Следующий шаг: 4.4 Главная.
+
+- 2026-12-10 — 4.4 Главная `/`: `widgets/week-problem` (задача недели + домашняя из последнего занятия), HTML условий через rehype-плагин `shared/lib/rehype-problem-statements` и `getProblemStatements` (закрыт spec §11.1), `getNextTopic`, метки «сейчас»/«следующая» в `topic-tiles`, «Прошлые занятия» через `SessionList` (`showTopic`, `withYear`), блок «Как устроен клуб»; `home.wip` удалён, `hast-util-to-html` в зависимостях. Проверено временным занятием 004 (коммит — у владельца).

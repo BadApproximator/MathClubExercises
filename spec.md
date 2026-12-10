@@ -267,7 +267,7 @@ export interface Session {
 }
 ```
 
-Слои выше не обращаются к `astro:content` напрямую: только через `getSessions`, `getSession`, `getLatestSession`, `renderSession` из `@entities/session` и `getTopics`, `getTopic` из `@entities/topic`. Если перевода занятия нет, `getSessions("en")` по умолчанию не включает его в список (поведение уточняется при включении второго языка).
+Слои выше не обращаются к `astro:content` напрямую: только через `getSessions`, `getSession`, `getLatestSession`, `renderSession`, `getProblemStatements` из `@entities/session` и `getTopics`, `getTopic` из `@entities/topic`. Если перевода занятия нет, `getSessions("en")` по умолчанию не включает его в список (поведение уточняется при включении второго языка).
 
 ## 5. Тело занятия: формулы и блоки
 
@@ -335,7 +335,7 @@ export interface Session {
 
 ## 11. Открытые технические вопросы
 
-1. **Задача недели на главной (шаг 4.4).** Условия задач находятся в теле MDX, а главной нужен их готовый HTML. Предложение: remark-плагин `entities/session/lib/remark-extract-problems.ts` достаёт содержимое `<Problem>` и кладёт его в `remarkPluginFrontmatter`. Запасной вариант — отдельное поле во frontmatter, но тогда текст дублируется.
+1. ~~**Задача недели на главной (шаг 4.4).**~~ Закрыт 2026-12-10: rehype-плагин `shared/lib/rehype-problem-statements` после `rehypeKatexStrict` кладёт готовый HTML условий (`{kind, html, reviewDate?}`) в `remarkPluginFrontmatter.problems`; читает `getProblemStatements` из `@entities/session`. Внутри `<Problem>` — только текст и формулы, иначе сборка падает. См. `docs/decisions.md`.
 2. **Шрифты (шаг 2.1).** `@fontsource` или встроенный Fonts API Astro: решается по тому, что стабильно в установленной версии.
 3. **Автопроверка границ FSD.** Подключать ли `steiger` и когда.
 4. **Занятие без перевода на втором языке.** Скрывать или показывать русскую версию с пометкой.

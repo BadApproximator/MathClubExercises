@@ -1,0 +1,201 @@
+---
+// Problem of the week on the home page: main problem of the latest session and, beside it, the homework.
+import { DifficultyStars, type ProblemStatements, type Session } from "@entities/session";
+import { TopicBadge, topicColorStyle, type Topic } from "@entities/topic";
+import { t, type Locale } from "@shared/i18n";
+import { formatDate, toIsoDate } from "@shared/lib/format-date";
+
+interface Props {
+  session: Session;
+  topic: Topic;
+  statements: ProblemStatements;
+  locale: Locale;
+}
+
+const { session, topic, statements, locale } = Astro.props;
+const tr = t(locale);
+const { video } = session.links;
+const { homework } = statements;
+// reviewDate (ISO date) is set only for homework without a <Solution> yet.
+const reviewDate = homework?.reviewDate;
+const reviewAt = reviewDate === undefined ? undefined : new Date(reviewDate);
+---
+
+<section class="week" data-topic-colors style={topicColorStyle(topic)}>
+  <div class="main">
+    <div class="meta">
+      <span class="label">
+        {tr("home.weekProblem")} · {tr("session.numberMark")}{session.number} ·
+        <time datetime={toIsoDate(session.date)}>{formatDate(session.date, locale)}</time>
+      </span>
+      <TopicBadge topic={topic} locale={locale} />
+      <span class="difficulty">
+        <DifficultyStars difficulty={session.difficulty} locale={locale} />
+      </span>
+    </div>
+
+    <h1>{session.title}</h1>
+
+    <div class="statement" set:html={statements.main} />
+
+    <div class="actions">
+      <a class="button primary" href={`/sessions/${session.slug}/`}>{tr("home.readReview")}</a>
+      {
+        video && (
+          <a class="button secondary" href={video.href}>
+            {tr("session.video")}
+          </a>
+        )
+      }
+    </div>
+  </div>
+
+  {
+    homework && (
+      <aside class="homework">
+        <h2>{tr("home.homework")}</h2>
+        <div class="homework-text" set:html={homework.html} />
+        {reviewDate && reviewAt && (
+          <p class="review">
+            {tr("session.solutionPending")} <time datetime={reviewDate}>{formatDate(reviewAt, locale)}</time>
+          </p>
+        )}
+      </aside>
+    )
+  }
+</section>
+
+<style>
+  .week {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .main {
+    display: flex;
+    flex: 999 1 var(--week-main-basis);
+    flex-direction: column;
+    gap: var(--space-4);
+    min-inline-size: 0;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .label {
+    font-family: var(--font-ui);
+    font-size: var(--text-xsmall);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .difficulty {
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--week-title-size);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--hero-title-tracking);
+    line-height: var(--heading-leading);
+  }
+
+  .statement {
+    font-size: var(--week-statement-size);
+    line-height: var(--week-statement-leading);
+  }
+
+  .statement > :global(:first-child),
+  .homework-text > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .statement > :global(:last-child),
+  .homework-text > :global(:last-child) {
+    margin-bottom: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--tap-min);
+    padding-inline: var(--space-4);
+    border: var(--border-width) solid var(--color-text);
+    border-radius: var(--radius);
+    font-family: var(--font-ui);
+    font-size: var(--text-ui);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  .primary {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .primary:hover {
+    background: var(--color-link);
+    border-color: var(--color-link);
+  }
+
+  .secondary {
+    border-color: var(--color-border);
+    color: var(--color-text);
+  }
+
+  .secondary:hover {
+    border-color: var(--color-link);
+    color: var(--color-link);
+  }
+
+  .homework {
+    flex: 1 1 var(--week-aside-basis);
+    min-inline-size: 0;
+    padding: var(--week-aside-padding);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-card);
+  }
+
+  h2 {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-ui);
+    font-size: var(--text-xsmall);
+    font-weight: var(--weight-semibold);
+    line-height: var(--heading-leading);
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .homework-text {
+    font-size: var(--text-size);
+    line-height: var(--text-leading);
+  }
+
+  .review {
+    margin: var(--space-4) 0 0;
+    padding-block-start: var(--space-3);
+    border-top: var(--border-width) solid var(--color-border);
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+</style>

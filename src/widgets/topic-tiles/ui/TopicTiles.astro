@@ -1,7 +1,8 @@
 ---
 // Topic tiles: a grid of links to topic pages with title, description and session count.
+// Optional current/next mark the topic cycle: the current tile is tinted, both get a label.
 import type { Session } from "@entities/session";
-import { topicColorStyle, type Topic } from "@entities/topic";
+import { topicColorStyle, type Topic, type TopicId } from "@entities/topic";
 import { t, type Locale } from "@shared/i18n";
 import { pluralize } from "@shared/lib/plural";
 
@@ -9,9 +10,11 @@ interface Props {
   topics: readonly Topic[];
   sessions: readonly Session[];
   locale: Locale;
+  current?: TopicId | undefined;
+  next?: TopicId | undefined;
 }
 
-const { topics, sessions, locale } = Astro.props;
+const { topics, sessions, locale, current, next } = Astro.props;
 const tr = t(locale);
 const ordered = [...topics].sort((a, b) => a.order - b.order);
 
@@ -24,14 +27,32 @@ function sessionsText(topic: Topic): string {
     other: tr("archive.sessions.many"),
   }).replace("{n}", String(n));
 }
+
+function cycleMark(topic: Topic): string | undefined {
+  if (topic.id === current) {
+    return tr("topics.current");
+  }
+  if (topic.id === next) {
+    return tr("topics.next");
+  }
+  return undefined;
+}
 ---
 
 <ul>
   {
     ordered.map((topic) => (
       <li>
-        <a class="tile" href={`/topics/${topic.id}/`} data-topic-colors style={topicColorStyle(topic)}>
-          <span class="dot" aria-hidden="true" />
+        <a
+          class:list={["tile", { current: topic.id === current }]}
+          href={`/topics/${topic.id}/`}
+          data-topic-colors
+          style={topicColorStyle(topic)}
+        >
+          <span class="head">
+            <span class="dot" aria-hidden="true" />
+            {cycleMark(topic) && <span class="mark">{cycleMark(topic)}</span>}
+          </span>
           <span class="title">{topic.title[locale]}</span>
           <span class="description">{topic.description[locale]}</span>
           <span class="count">{sessionsText(topic)}</span>
@@ -67,6 +88,28 @@ function sessionsText(topic: Topic): string {
     background: var(--color-card);
     color: var(--color-text);
     text-decoration: none;
+  }
+
+  .current {
+    /* Same border width as other tiles plus an inset ring, so the current tile does not shift. */
+    border-color: var(--topic-color);
+    box-shadow: inset 0 0 0 var(--border-width) var(--topic-color);
+    background: var(--topic-tint);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .mark {
+    font-family: var(--font-ui);
+    font-size: var(--text-xsmall);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--topic-color-label);
   }
 
   .dot {

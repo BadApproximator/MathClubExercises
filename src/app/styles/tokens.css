@@ -83,6 +83,17 @@
   --tile-padding: 1.25rem; /* 20px */
   --tile-gap: 0.625rem; /* 10px */
   --tile-dot: 0.75rem; /* 12px */
+
+  /* Home: problem of the week */
+  --week-title-size: clamp(2.25rem, 1.5rem + 3.33vw, 3.5rem); /* 36px at 360px viewport up to 56px at ~960px */
+  --week-statement-size: 1.5rem; /* 24px */
+  --week-statement-leading: 1.5;
+  --week-main-basis: 560px;
+  --week-aside-basis: 300px;
+  --week-aside-padding: 1.75rem; /* 28px */
+
+  /* Home page */
+  --home-section-gap: 4.5rem; /* 72px */
 }
 
 @media (max-width: 40rem) {

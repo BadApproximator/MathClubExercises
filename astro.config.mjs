@@ -7,6 +7,7 @@ import { defineConfig, fontProviders } from "astro/config";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
 import { rehypeKatexStrict } from "./src/shared/lib/rehype-katex-strict/index.ts";
+import { rehypeProblemStatements } from "./src/shared/lib/rehype-problem-statements/index.ts";
 import { remarkFigureNumbers } from "./src/shared/lib/remark-figure-numbers/index.ts";
 import { remarkHomeworkReview } from "./src/shared/lib/remark-homework-review/index.ts";
 
@@ -20,10 +21,12 @@ export default defineConfig({
   // remarkFigureNumbers passes "Fig. N" to every <Figure> as prop n (counted per file),
   // so numbering does not depend on collapsed <details>.
   // remarkHomeworkReview passes reviewDate (session date + 7 days) to homework <Problem> without a <Solution>.
+  // rehypeProblemStatements runs after KaTeX so formulas are already HTML: it adds
+  // frontmatter.problems = [{ kind, html }] with every <Problem> statement (used by the home page).
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath, remarkFigureNumbers, remarkHomeworkReview],
-      rehypePlugins: [[rehypeKatex, { strict: "error" }], rehypeKatexStrict],
+      rehypePlugins: [[rehypeKatex, { strict: "error" }], rehypeKatexStrict, rehypeProblemStatements],
     }),
   },
   // Fonts are downloaded at build time and served from our own domain.

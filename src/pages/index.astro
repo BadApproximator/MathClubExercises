@@ -1,6 +1,9 @@
 ---
-// Route "/": renders the home page view.
+// Route "/": home page with Russian sessions, rendered by the home view.
+import { getSessions } from "@entities/session";
 import { HomePage } from "@views/home";
+
+const sessions = await getSessions("ru");
 ---
 
-<HomePage />
+<HomePage sessions={sessions} locale="ru" />
