@@ -2,10 +2,11 @@
 import type { Locale } from "@shared/i18n";
 
 // Content dates have no time part; UTC keeps the day from shifting with the build machine's zone.
+// Non-breaking spaces: the date wraps as a whole, "г." never lands alone on the next line.
 export function formatDate(date: Date, locale: Locale): string {
-  return new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
-    date,
-  );
+  return new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+    .format(date)
+    .replace(/\s/g, " ");
 }
 
 // Machine-readable date for <time datetime>, e.g. "2026-12-03" (UTC, see formatDate).
