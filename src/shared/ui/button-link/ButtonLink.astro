@@ -1,0 +1,46 @@
+---
+// Link styled as a button: "primary" is filled, "secondary" is outlined.
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary";
+}
+
+const { href, variant = "primary" } = Astro.props;
+---
+
+<a class:list={["button-link", `button-link--${variant}`]} href={href}><slot /></a>
+
+<style>
+  .button-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--tap-min);
+    padding-inline: var(--space-4);
+    border: var(--border-width) solid var(--color-text);
+    border-radius: var(--radius);
+    font-family: var(--font-ui);
+    font-size: var(--text-ui);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  .button-link--primary {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .button-link--primary:hover {
+    background: var(--color-link);
+    border-color: var(--color-link);
+  }
+
+  .button-link--secondary {
+    border-color: var(--color-border);
+    color: var(--color-text);
+  }
+
+  .button-link--secondary:hover {
+    border-color: var(--color-link);
+    color: var(--color-link);
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+// 404 page: title, short explanation and links to the home page and the session archive.
+import { BaseLayout } from "@app/layouts";
+import { t, type Locale } from "@shared/i18n";
+import { ButtonLink } from "@shared/ui/button-link";
+import { Container } from "@shared/ui/container";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const tr = t(locale);
+---
+
+<BaseLayout title={tr("notFound.pageTitle")} lang={locale} noindex>
+  <Container size="page">
+    <div class="page">
+      <header class="intro">
+        <h1>{tr("notFound.title")}</h1>
+        <p class="lead">{tr("notFound.lead")}</p>
+      </header>
+      <div class="actions">
+        <ButtonLink href="/" variant="primary">{tr("notFound.home")}</ButtonLink>
+        <ButtonLink href="/sessions/" variant="secondary">{tr("notFound.archive")}</ButtonLink>
+      </div>
+    </div>
+  </Container>
+</BaseLayout>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-block: var(--space-5) var(--space-6);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--page-title-size);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--hero-title-tracking);
+    line-height: var(--heading-leading);
+  }
+
+  .lead {
+    margin: 0;
+    max-inline-size: 36em;
+    font-size: var(--text-size);
+    color: var(--color-text-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

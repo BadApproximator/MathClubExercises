@@ -22,3 +22,5 @@
 Следующий шаг: 4.4 Главная.
 
 - 2026-12-10 — 4.4 Главная `/`: `widgets/week-problem` (задача недели + домашняя из последнего занятия), HTML условий через rehype-плагин `shared/lib/rehype-problem-statements` и `getProblemStatements` (закрыт spec §11.1), `getNextTopic`, метки «сейчас»/«следующая» в `topic-tiles`, «Прошлые занятия» через `SessionList` (`showTopic`, `withYear`), блок «Как устроен клуб»; `home.wip` удалён, `hast-util-to-html` в зависимостях. Проверено временным занятием 004 (коммит — у владельца).
+
+- 2026-12-14 — 4.5 Страница 404 (без «О клубе»): `views/not-found`, `src/pages/404.astro`, `shared/ui/button-link` (кнопки задачи недели переведены на него), ключи `notFound.*`; `not_found_handling: "404-page"` в `wrangler.jsonc`; ссылки на `/about/` и ключи `nav.about`, `home.aboutLink` удалены. `astro preview`: `/nope/` → 404 со своей страницей. На Workers не проверено (коммит — у владельца).

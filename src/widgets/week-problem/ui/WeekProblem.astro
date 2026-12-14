@@ -3,6 +3,7 @@
 import { DifficultyStars, type ProblemStatements, type Session } from "@entities/session";
 import { TopicBadge, topicColorStyle, type Topic } from "@entities/topic";
 import { t, type Locale } from "@shared/i18n";
+import { ButtonLink } from "@shared/ui/button-link";
 import { formatDate, toIsoDate } from "@shared/lib/format-date";
 
 interface Props {
@@ -39,12 +40,12 @@ const reviewAt = reviewDate === undefined ? undefined : new Date(reviewDate);
     <div class="statement" set:html={statements.main} />
 
     <div class="actions">
-      <a class="button primary" href={`/sessions/${session.slug}/`}>{tr("home.readReview")}</a>
+      <ButtonLink href={`/sessions/${session.slug}/`}>{tr("home.readReview")}</ButtonLink>
       {
         video && (
-          <a class="button secondary" href={video.href}>
+          <ButtonLink href={video.href} variant="secondary">
             {tr("session.video")}
-          </a>
+          </ButtonLink>
         )
       }
     </div>
@@ -130,39 +131,6 @@ const reviewAt = reviewDate === undefined ? undefined : new Date(reviewDate);
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
-  }
-
-  .button {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: var(--tap-min);
-    padding-inline: var(--space-4);
-    border: var(--border-width) solid var(--color-text);
-    border-radius: var(--radius);
-    font-family: var(--font-ui);
-    font-size: var(--text-ui);
-    font-weight: var(--weight-medium);
-    text-decoration: none;
-  }
-
-  .primary {
-    background: var(--color-text);
-    color: var(--color-bg);
-  }
-
-  .primary:hover {
-    background: var(--color-link);
-    border-color: var(--color-link);
-  }
-
-  .secondary {
-    border-color: var(--color-border);
-    color: var(--color-text);
-  }
-
-  .secondary:hover {
-    border-color: var(--color-link);
-    color: var(--color-link);
   }
 
   .homework {

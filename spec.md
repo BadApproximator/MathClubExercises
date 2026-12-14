@@ -13,7 +13,7 @@
 | Стили | Обычный CSS: переменные + `<style>` в компонентах Astro | Без препроцессоров, Tailwind и CSS-in-JS |
 | JS в браузере | Обычный TS в `<script>` внутри `.astro` | UI-фреймворки (React, Preact и т. п.) не подключаются без отдельного решения |
 | Шрифты | Literata, Inter, JetBrains Mono, KaTeX; раздаются со своего домена | Через `@fontsource*` или Fonts API Astro, выбирается на шаге 2.1 |
-| Хостинг | Cloudflare Pages, `npm run build` → `dist/` | Превью-ссылка на каждый PR |
+| Хостинг | Cloudflare Workers (статические assets), `npm run build` → `dist/` | Превью у веток; 404 — `not_found_handling: "404-page"` в `wrangler.jsonc` |
 | Node | ≥ 22.23.4 (`.nvmrc` = 22) | |
 
 Не используются: Prettier (решение владельца), база данных, серверный рендеринг, UI-фреймворки.
@@ -157,7 +157,7 @@ MathClubExercises/
           fig-1.svg
     pages/                       ← только маршруты Astro (2.4)
       index.astro
-      about.astro
+      about.astro                ← отложено владельцем
       404.astro
       sessions/index.astro
       sessions/[slug].astro
@@ -174,7 +174,7 @@ MathClubExercises/
       session/     ui/SessionPage.astro
       archive/     ui/ArchivePage.astro
       topic/       ui/TopicPage.astro, model/collect-literature.ts
-      about/       ui/AboutPage.astro
+      about/       ui/AboutPage.astro   ← отложено владельцем
       not-found/   ui/NotFoundPage.astro
       styleguide/  ui/StyleguidePage.astro
     widgets/

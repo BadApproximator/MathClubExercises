@@ -67,7 +67,6 @@ const nextTopic = latest ? getNextTopic(topics, latest.topicId) : undefined;
       <section class="about" aria-labelledby="home-about">
         <h2 id="home-about">{tr("home.aboutTitle")}</h2>
         <p>{tr("home.aboutText")}</p>
-        <a href="/about/">{tr("home.aboutLink")}</a>
       </section>
     </div>
   </Container>
@@ -126,10 +125,5 @@ const nextTopic = latest ? getNextTopic(topics, latest.topicId) : undefined;
   .about p {
     margin: 0;
     max-inline-size: var(--measure);
-  }
-
-  .about a {
-    font-family: var(--font-ui);
-    font-size: var(--text-ui);
   }
 </style>

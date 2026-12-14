@@ -6,7 +6,9 @@
   // Статические файлы сайта
   "assets": {
     // Папка с результатом npm run build
-    "directory": "./dist"
+    "directory": "./dist",
+    // Несуществующий адрес отдаёт dist/404.html со статусом 404
+    "not_found_handling": "404-page"
   },
   // Настройки превью веток (нужен для npx wrangler preview)
   "previews": {}
